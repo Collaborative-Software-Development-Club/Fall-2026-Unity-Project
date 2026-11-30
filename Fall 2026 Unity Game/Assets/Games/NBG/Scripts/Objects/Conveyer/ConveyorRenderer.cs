@@ -10,6 +10,13 @@ public class ConveyorRenderer : PlaceableObj
 {
     private List<ConveyorItemRenderer> _items = new();
     private Conveyor _connectedConveyor;
+    
+    private BoxCollider2D _collider;
+
+    private void Start()
+    {
+       _collider = GetComponent<BoxCollider2D>(); 
+    }
 
     public void SetConveyor(Conveyor connectedConveyor)
     {
@@ -28,9 +35,18 @@ public class ConveyorRenderer : PlaceableObj
         _items.RemoveAll(item => item is null); 
     
         if (_items.Count == 0) return;
-    
-        foreach (ConveyorItemRenderer item in _items)
-            item.Move(GetDirection());
+
+        for (int i = 0; i < _items.Count; i++)
+        {
+            var item = _items[i];
+
+            Vector3 potentialPosition = item.transform.position;
+            potentialPosition.x -= Math.Sign(GetDirection().x) * _collider.size.x / (i + 1); 
+            potentialPosition.y -= Math.Sign(GetDirection().y) * _collider.size.y / (i + 1); 
+                
+            if(!item.gameObject.transform.position.Equals(potentialPosition))
+                item.Move(GetDirection());
+        }
     }
 
     private void OnTriggerStay2D(Collider2D other)

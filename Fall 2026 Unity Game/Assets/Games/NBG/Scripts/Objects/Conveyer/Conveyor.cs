@@ -68,7 +68,7 @@ public class Conveyor : IConveyorable
         if (_size == 0) return false;
 
         bool transferred = false;
-
+        
         if (_transferReady && nextConveyorable != null && nextConveyorable.HasSpace() && ItemPresent(items[^1]))
         {
             ItemQuantity lastEntry = items[^1];

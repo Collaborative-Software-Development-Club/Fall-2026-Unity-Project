@@ -22,7 +22,7 @@ MonoBehaviour:
   name: Furnace
   processType: 1
   texture: {fileID: -5160551831037241196, guid: 2c27841caff5b594c8ce575cc71a02e7, type: 3}
-  inputCount: 2
+  inputCount: 1
   outputCount: 1
   recipes:
   - {fileID: 11400000, guid: 2dbcc902ea78dae42a6177061915b592, type: 2}
