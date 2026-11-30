@@ -88,8 +88,8 @@ public class MachineRenderer : PlaceableObj
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!other.TryGetComponent(out ConveyorItemRenderer itemRenderer) || _exitingItems.Contains(itemRenderer) || _touchedItems.Contains(itemRenderer)) return;
-
+        if (!other.TryGetComponent(out ConveyorItemRenderer itemRenderer) || _exitingItems.Contains(itemRenderer) || _touchedItems.Contains(itemRenderer) || !_machine.HasSpace()) return;
+        
         _touchedItems.Add(itemRenderer);
         itemRenderer.gameObject.SetActive(false);
     }

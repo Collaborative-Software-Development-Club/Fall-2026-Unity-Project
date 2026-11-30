@@ -16,7 +16,7 @@ public class ConveyorGenerator : MonoBehaviour
     {
         ItemPrefab = itemPrefab;
     }
-    private Vector2Int size = new Vector2Int(10, 10);
+    private Vector2Int size = new Vector2Int(40, 20);
     
     private List<ConveyorSection> _chain = new();
     private List<ConveyorRenderer> _conveyorRenderers = new();

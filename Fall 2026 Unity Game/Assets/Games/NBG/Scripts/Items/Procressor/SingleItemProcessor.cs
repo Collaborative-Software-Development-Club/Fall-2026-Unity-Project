@@ -29,9 +29,7 @@ public class SingleItemProcessor : ItemProcessor
     public override bool InsertInput(ItemData itemData)
     {
         // If it can't get the output it just puts in the input
-        Debug.Log(_itemToProcess);
         if (_itemToProcess) return false;
-        Debug.Log("Please insert!");
         
         _itemToProcess =  itemData;
         return true;

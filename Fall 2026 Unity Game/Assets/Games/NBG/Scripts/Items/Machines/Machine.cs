@@ -197,7 +197,6 @@ public class Machine : Item, IConveyorable
     // TODO: Abstract out in the future to have a in-between to the conveyor ( THIS IS GOOD ENOUGH FOR THE PRESENTATION )
 
     #region ConveyorInteraction 
-    public bool AcceptsConveyorItems { get; set; } = true;
 
     public int GetSize() => Input.Length;
     public bool AddItemQuantityToPart(ItemQuantity itemQuantity)
@@ -212,6 +211,8 @@ public class Machine : Item, IConveyorable
             InventorySlot slot = Output.GetItemAt(i);
             if (slot?.GetItem() == null || slot.GetQuantity() <= 0) continue;
 
+            
+            Debug.Log(slot.GetItem());
             Item item = slot.GetItem();
             int quantity = slot.GetQuantity();
             Output.RemoveFromSlot(i, quantity);
@@ -233,7 +234,7 @@ public class Machine : Item, IConveyorable
     public bool DoAction(IConveyorable nextConveyorable)
     {
         bool crafted = PerformOperation();
-
+        
         if (nextConveyorable == null || !nextConveyorable.HasSpace())
             return false;
 
@@ -241,7 +242,6 @@ public class Machine : Item, IConveyorable
         if (outputItem == null || outputItem.IsEmpty())
             return false;
 
-        Debug.Log("Part 3");
         if (nextConveyorable.AddItemQuantityToPart(outputItem))
             return true;
 
