@@ -18,6 +18,6 @@ public class SmoothScale : MonoBehaviour
             currTime += Time.deltaTime / time;
             yield return new WaitForEndOfFrame();
         }
-       
+        gameObject.transform.localScale = scale;
     }
 }

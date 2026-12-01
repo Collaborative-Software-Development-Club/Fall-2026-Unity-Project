@@ -635,6 +635,7 @@ GameObject:
   - component: {fileID: 951655356}
   - component: {fileID: 951655357}
   - component: {fileID: 951655360}
+  - component: {fileID: 951655361}
   - component: {fileID: 951655358}
   - component: {fileID: 951655359}
   m_Layer: 0
@@ -835,6 +836,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be1f0f254fa0b6d4e852a2a44f44802a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScaleVFX
+--- !u!114 &951655361
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 951655353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebe8fc20795f35140adc278f9b6dfbe2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SmoothColor
+  sprite: {fileID: 1540002974}
 --- !u!1 &981435021
 GameObject:
   m_ObjectHideFlags: 0
@@ -1353,7 +1367,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
