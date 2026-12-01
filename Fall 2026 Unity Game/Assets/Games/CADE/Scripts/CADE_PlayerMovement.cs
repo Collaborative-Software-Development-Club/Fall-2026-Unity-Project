@@ -74,6 +74,12 @@ public class CADE_PlayerMovement : MonoBehaviour
     private float fallSpeedMultipler = 2f;
 
 
+    [Header("Animation")]
+    [SerializeField]
+    private SpriteRenderer sprite;
+    [SerializeField]
+    private Animator animator;
+
     private bool jumpReleased;
     private float horizontalMovement;
     private float finalSpeed;
@@ -186,12 +192,31 @@ public class CADE_PlayerMovement : MonoBehaviour
         horizontalMovement = context.ReadValue<Vector2>().x;
         verticalMovement = context.ReadValue<Vector2>().y;
 
+        if (context.performed)
+        {
+            animator.SetBool("isRunning", true);
+        }
+        else if (context.canceled)
+        {
+            animator.SetBool("isRunning", false);
+        }
+
         if (invertXMov) {
             Debug.Log("Inverting movement");
             LeftRightInvertedDiscovery.Invoke((int)CADE_RandomRulesList.DashRules.LeftRightInverted);
             horizontalMovement *= -1f;
             verticalMovement *= -1f;
         }
+
+        if (horizontalMovement < 0)
+        {
+            sprite.flipX = true;
+        }
+        else
+        {
+            sprite.flipX = false;
+        }
+
     }
 
     public void Jump(InputAction.CallbackContext context)
