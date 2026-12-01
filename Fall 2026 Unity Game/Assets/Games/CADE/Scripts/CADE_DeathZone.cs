@@ -23,6 +23,5 @@ public class CADE_DeathZone : MonoBehaviour
         Debug.Log("Death zone triggered by player!");
 
         OnDeath.Invoke();
-        CADE_DeathCounter.RegisterDeath();
     }
 }

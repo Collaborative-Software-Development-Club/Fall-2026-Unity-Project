@@ -84,8 +84,12 @@ public class CADE_PlayerMovement : MonoBehaviour
     private bool isInvSticky = false;
     private bool isTouchingNorm = false;
 
-    public UnityEvent<int> OnMoonGravityRuleDiscovery;
+    public UnityEvent<int> OnMoonGravityRuleDiscovery = new UnityEvent<int>();
     private bool hasMoonGravity = false;
+
+    public UnityEvent<int> OnPlayerSmallRuleDiscovery = new UnityEvent<int>();
+
+    public UnityEvent<int> LimitedWallJumpRuleDiscovery = new UnityEvent<int>();
 
     // Variables for random rules
     private bool invertXMov = false;
@@ -214,7 +218,7 @@ public class CADE_PlayerMovement : MonoBehaviour
         { 
             CADE_Jump.Wall_Jump(rb, jumpHeight, ref coyoteTimeCounter, ref jumpReleased,
                 ref extraJumpsRemaining, ref wallJumpsRemaining, wallJumpsMax, ref extraJumps, ref wallJumpLockCounter, ref wallJumpLockTime,
-                wallJumpForceX, wallJumpForceY, isWallSliding, isTouchingWallLeft, isTouchingWallRight, OnLose);
+                wallJumpForceX, wallJumpForceY, isWallSliding, isTouchingWallLeft, isTouchingWallRight, OnLose, LimitedWallJumpRuleDiscovery);
         }
         else if (!isSticky && !isInvSticky && !itemManager.inv_DoubleJumpFlag)
         {
@@ -335,6 +339,8 @@ public class CADE_PlayerMovement : MonoBehaviour
     public void BabyMode()
     {
         transform.localScale = new Vector2(0.5f, 0.5f);
+
+        OnPlayerSmallRuleDiscovery.Invoke((int)CADE_RandomRulesList.WallJumpRules.TinyPlayer);
     }
     
     // random rules

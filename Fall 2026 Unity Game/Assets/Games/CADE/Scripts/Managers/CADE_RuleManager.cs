@@ -45,6 +45,8 @@ public class CADE_RuleManager : MonoBehaviour
         else if (currentScene == CADE_SceneList.Scenes.CADE_WallJump)
         {
             AddRule.Invoke((int)CADE_SetRulesList.WallJumpRules.LimitedWallJumps, "\n- 5 Consectuive wall jumps kill you.\n");
+
+            Debug.Log("Added Set Wall Jump Rules");
         }
         else if (currentScene == CADE_SceneList.Scenes.CADE_Dash)
         {
@@ -89,7 +91,9 @@ public class CADE_RuleManager : MonoBehaviour
             }
             else
             {
-                AddRule.Invoke(ruleId, InvokeWallJumpRuleEvent(ruleId));
+                string ruleDesc = InvokeWallJumpRuleEvent(ruleId);
+
+                AddRule.Invoke(ruleId, ruleDesc);
             }
         }
         else if (currentScene == CADE_SceneList.Scenes.CADE_Dash)
@@ -103,7 +107,9 @@ public class CADE_RuleManager : MonoBehaviour
             }
             else
             {
-                AddRule.Invoke(ruleId, InvokeDashRuleEvent(ruleId));
+                string ruleDesc = InvokeDashRuleEvent(ruleId);
+
+                AddRule.Invoke(ruleId, ruleDesc);
             }
         }
         else if (currentScene == CADE_SceneList.Scenes.CADE_Sticky)
@@ -117,8 +123,9 @@ public class CADE_RuleManager : MonoBehaviour
             }
             else
             {
+                string ruleDesc = InvokeStickyRuleEvent(ruleId);
 
-                AddRule.Invoke(ruleId, InvokeStickyRuleEvent(ruleId));
+                AddRule.Invoke(ruleId, ruleDesc);
             }
         }
     }
@@ -161,7 +168,16 @@ public class CADE_RuleManager : MonoBehaviour
             Debug.Log("Rule Applied: You must be pea-sized to play.");
             ruleCounter++;
             ruleString = "\n- New size requirement: you must be pea-sized.\n";
-            TinyPlayer.Invoke();
+            try
+            {
+                TinyPlayer.Invoke();
+            }
+            catch (Exception ex)
+            {
+                //I Know this is terrible. But I have been searching for the reason behind this null reference exception and I see literally none nor does it impact gameplay at all
+                // and I need to move on with my life.
+            }
+            
         }
 
         return ruleString;

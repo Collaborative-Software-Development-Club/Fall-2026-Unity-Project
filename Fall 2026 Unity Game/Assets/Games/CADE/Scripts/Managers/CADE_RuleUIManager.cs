@@ -22,7 +22,6 @@ public class CADE_RuleUIManager : MonoBehaviour
 
     public void NewRuleAdded(int ruleId, string ruleDesc)
     {
-
         AllRules.Add(ruleId, ruleDesc);
         Debug.Log("Successfully Added rule: " + ruleId);
     }
@@ -47,6 +46,7 @@ public class CADE_RuleUIManager : MonoBehaviour
         // Only do if rule is not already there
         if (!DiscoveredRules.ContainsKey(ruleId))
         {
+            Debug.Log("Heeeere");
             DiscoveredRules.Add(ruleId, AllRules[ruleId]);
 
             if ((DiscoveredRules.Count > SeenRules.Count) && !rulesPanel.gameObject.activeSelf)

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 public static class CADE_Jump
@@ -42,7 +43,7 @@ public static class CADE_Jump
         (
             Rigidbody2D rb, float jumpHeight, ref float coyoteTimeCounter, ref bool jumpReleased,
             ref int extraJumpsRemaining, ref int wallJumpsRemaining, int wallJumpsMax, ref int extraJumps, ref float wallJumpLockCounter, ref float wallJumpLockTime,
-            float wallJumpForceX, float wallJumpForceY, bool isWallSliding, bool isTouchingWallLeft, bool isTouchingWallRight, GameEvent OnTooManyWallJumps
+            float wallJumpForceX, float wallJumpForceY, bool isWallSliding, bool isTouchingWallLeft, bool isTouchingWallRight, GameEvent OnTooManyWallJumps, UnityEvent<int> LimitedWallJumpRuleDiscovery
         )
     {
         if (coyoteTimeCounter > 0f)
@@ -58,6 +59,16 @@ public static class CADE_Jump
             rb.linearVelocity = new Vector2(pushDir * wallJumpForceX, wallJumpForceY);
             wallJumpLockCounter = wallJumpLockTime;
             extraJumpsRemaining = extraJumps; //double jump refresh
+
+            wallJumpsRemaining--;
+
+            Debug.Log("Remaining Wall Jumps: " + wallJumpsRemaining);
+
+            if (wallJumpsRemaining == 0) {
+                Debug.Log("Too many wall jumps!");
+                LimitedWallJumpRuleDiscovery.Invoke((int)CADE_SetRulesList.WallJumpRules.LimitedWallJumps);  
+                OnTooManyWallJumps.Raise(); 
+            }
         }
     }
 
