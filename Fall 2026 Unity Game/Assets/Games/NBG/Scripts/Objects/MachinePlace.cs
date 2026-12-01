@@ -42,7 +42,7 @@ public class MachinePlace
 
        Machine newMachine = ItemFactory.CreateItemFromSO(machineData) as Machine;
        if (newMachine == null) return;
-
+       
        if (!conveyorManager.ReplaceWithMachine(conveyorRenderer.GetConveyor(), newMachine))
            return;
        

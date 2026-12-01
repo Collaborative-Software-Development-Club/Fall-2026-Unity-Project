@@ -1,33 +1,223 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
+// Processor for machines whose recipes take more than one input (or output).
+// Buffers whatever comes in and crafts a recipe once the buffer has all of its
+// ingredients. Extra or unrelated items are left alone so a line never hard jams.
 public class MultiItemProcessor : ItemProcessor
 {
-    public MultiItemProcessor()
+    private List<Recipe> _recipes;
+
+    // Each recipe's ingredients as ItemData -> quantity needed
+    private Dictionary<Recipe, Dictionary<ItemData, int>> _recipeInputs = new();
+
+    // Recipes sorted most ingredients first, so the first match found is the most specific one
+    private List<Recipe> _recipesBySpecificity;
+
+    // Every ItemData any recipe uses as an input, so we can reject junk at the door
+    private HashSet<ItemData> _usableInputs = new();
+
+    // What's currently buffered, ItemData -> quantity. Mirrors the input inventory but as a map for quick matching
+    private Dictionary<ItemData, int> _buffer = new();
+
+    // Only re-check for a match when the buffer actually changed
+    private bool _dirty = true;
+    private Recipe _matchedRecipe;
+
+    public MultiItemProcessor(List<Recipe> recipes)
     {
-        Debug.LogWarning("Not implemented");
+        _recipes = recipes ?? new List<Recipe>();
+
+        foreach (Recipe recipe in _recipes)
+        {
+            if (recipe == null) continue;
+
+            var inputs = new Dictionary<ItemData, int>();
+            foreach (ItemDataQuantity input in recipe.GetInputs)
+            {
+                if (input?.ItemData == null) continue;
+
+                // Combine duplicate ingredient lines into one requirement
+                inputs.TryGetValue(input.ItemData, out int existing);
+                inputs[input.ItemData] = existing + input.Quantity;
+
+                _usableInputs.Add(input.ItemData);
+            }
+
+            _recipeInputs[recipe] = inputs;
+        }
+
+        _recipesBySpecificity = _recipes
+            .Where(r => r != null && _recipeInputs.ContainsKey(r))
+            .OrderByDescending(r => _recipeInputs[r].Values.Sum())
+            .ToList();
     }
-    
+
     public override bool InsertInput(ItemData itemData)
     {
-        Debug.LogWarning("Not implemented");
-        return false;
+        // Only take items some recipe actually uses
+        if (itemData == null) return false;
+        if (!_usableInputs.Contains(itemData)) return false;
+
+        _buffer.TryGetValue(itemData, out int existing);
+        _buffer[itemData] = existing + 1;
+        _dirty = true;
+        return true;
     }
 
     public override bool ProcessInput(Inventory Input, Inventory Output)
     {
-        Debug.LogWarning("Not implemented");
-        return false;
+        Recipe recipe = GetMatchedRecipe();
+        if (recipe == null) return false;
+
+        Dictionary<ItemData, int> requirements = _recipeInputs[recipe];
+
+        // Don't craft unless the outputs have room, otherwise leave the inputs where they are
+        if (!OutputsFit(recipe, Output)) return false;
+
+        // Consume the ingredients from both the real inventory and the buffer
+        foreach (KeyValuePair<ItemData, int> requirement in requirements)
+        {
+            if (!ConsumeFromInventory(Input, requirement.Key, requirement.Value))
+            {
+                // Buffer and inventory got out of sync, rebuild and bail without a half craft
+                Resync(Input);
+                return false;
+            }
+
+            _buffer.TryGetValue(requirement.Key, out int buffered);
+            int remaining = buffered - requirement.Value;
+            if (remaining > 0) _buffer[requirement.Key] = remaining;
+            else _buffer.Remove(requirement.Key);
+        }
+
+        // Adding to Output raises OnItemAdded, which is what shows the item leaving
+        foreach (ItemDataQuantity outputData in recipe.GetOutputs)
+        {
+            if (outputData?.ItemData == null) continue;
+
+            for (int i = 0; i < outputData.Quantity; i++)
+            {
+                Item outputItem = ItemFactory.CreateItemFromSO(outputData.ItemData);
+                if (outputItem == null) continue;
+                Output.AddItemToInventory(outputItem);
+            }
+        }
+
+        _dirty = true;
+        return true;
     }
 
     public override bool CanAddItem(ItemData itemData)
     {
-        Debug.LogWarning("Not implemented");
-        return false;
+        return itemData != null && _usableInputs.Contains(itemData);
     }
 
     public override bool CanAddItem()
     {
-        Debug.LogWarning("Not implemented");
-        return false;
+        // Keep taking input as long as there's a recipe that could use it
+        return _usableInputs.Count > 0;
+    }
+
+    // Finds the most specific recipe the buffer can satisfy, or null. Cached until the buffer changes
+    private Recipe GetMatchedRecipe()
+    {
+        if (!_dirty) return _matchedRecipe;
+
+        _matchedRecipe = null;
+        foreach (Recipe recipe in _recipesBySpecificity)
+        {
+            if (IsSatisfied(_recipeInputs[recipe]))
+            {
+                _matchedRecipe = recipe;
+                break;
+            }
+        }
+
+        _dirty = false;
+        return _matchedRecipe;
+    }
+
+    private bool IsSatisfied(Dictionary<ItemData, int> requirements)
+    {
+        foreach (KeyValuePair<ItemData, int> requirement in requirements)
+        {
+            _buffer.TryGetValue(requirement.Key, out int have);
+            if (have < requirement.Value) return false;
+        }
+        return true;
+    }
+
+    private bool OutputsFit(Recipe recipe, Inventory Output)
+    {
+        // Count the free slots and which stackables already have a slot to grow into
+        int freeSlots = 0;
+        var stackableRoom = new HashSet<ItemData>();
+
+        for (int i = 0; i < Output.Length; i++)
+        {
+            InventorySlot slot = Output.GetItemAt(i);
+            if (slot?.GetItem() == null || slot.GetQuantity() <= 0)
+            {
+                freeSlots++;
+                continue;
+            }
+
+            if (slot.GetItem().GetStackable())
+                stackableRoom.Add(slot.GetItem().GetData());
+        }
+
+        int slotsNeeded = 0;
+        foreach (ItemDataQuantity outputData in recipe.GetOutputs)
+        {
+            if (outputData?.ItemData == null) continue;
+
+            // A stackable output that already has a stack doesn't need a new slot
+            if (outputData.ItemData.isStackable && stackableRoom.Contains(outputData.ItemData))
+                continue;
+
+            slotsNeeded++;
+        }
+
+        return slotsNeeded <= freeSlots;
+    }
+
+    private bool ConsumeFromInventory(Inventory Input, ItemData itemData, int quantity)
+    {
+        int remaining = quantity;
+
+        for (int i = 0; i < Input.Length && remaining > 0; i++)
+        {
+            InventorySlot slot = Input.GetItemAt(i);
+            Item item = slot?.GetItem();
+            if (item == null || slot.GetQuantity() <= 0) continue;
+            if (!Equals(item.GetData(), itemData)) continue;
+
+            int take = Mathf.Min(remaining, slot.GetQuantity());
+            Input.RemoveFromSlot(i, take);
+            remaining -= take;
+        }
+
+        return remaining == 0;
+    }
+
+    // Rebuilds the buffer from the inventory if the two ever drift apart
+    private void Resync(Inventory Input)
+    {
+        _buffer.Clear();
+        for (int i = 0; i < Input.Length; i++)
+        {
+            InventorySlot slot = Input.GetItemAt(i);
+            Item item = slot?.GetItem();
+            if (item == null || slot.GetQuantity() <= 0) continue;
+
+            ItemData data = item.GetData();
+            if (data == null) continue;
+
+            _buffer.TryGetValue(data, out int existing);
+            _buffer[data] = existing + slot.GetQuantity();
+        }
+        _dirty = true;
     }
 }
