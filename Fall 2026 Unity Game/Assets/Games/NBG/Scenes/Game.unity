@@ -523,7 +523,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1403602108}
   - component: {fileID: 1403602106}
-  - component: {fileID: 1403602107}
+  - component: {fileID: 1403602109}
   m_Layer: 0
   m_Name: ConveyorManager
   m_TagString: Untagged
@@ -544,35 +544,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConveyorManager
   moveInterval: 0.5
---- !u!114 &1403602107
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1403602105}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a6df8a1dc83a339488bde0e140b84587, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ConveyorGenerator
-  conveyorPrefab: {fileID: 5249111497263041826, guid: 56ce8cacf0c653e45b01111b34138852, type: 3}
-  itemPrefab: {fileID: 8173253397012982151, guid: 3dbfb092fe4492e4485327167ae520ed, type: 3}
-  itemsToGenerate:
-  - ItemData: {fileID: 11400000, guid: 4df332449fa56884b87f3155c57270e9, type: 2}
-    Quantity: 1
-  - ItemData: {fileID: 11400000, guid: 752eab726d723d04eb73b159b9725de7, type: 2}
-    Quantity: 1
-  - ItemData: {fileID: 11400000, guid: 73932c9183846c345b9d77fec2012e96, type: 2}
-    Quantity: 10
-  - ItemData: {fileID: 11400000, guid: 4d078765016d8764989e94cefba96660, type: 2}
-    Quantity: 1
-  - ItemData: {fileID: 11400000, guid: 2f658d7c0e6e1434c92f5a3fd6c8ed65, type: 2}
-    Quantity: 1
-  - ItemData: {fileID: 11400000, guid: c3924e684dbd0de4da4d3c63c32a0737, type: 2}
-    Quantity: 1
-  - ItemData: {fileID: 11400000, guid: e946112052facd449845783d09c74ec4, type: 2}
-    Quantity: 1
 --- !u!4 &1403602108
 Transform:
   m_ObjectHideFlags: 0
@@ -588,6 +559,39 @@ Transform:
   m_Children: []
   m_Father: {fileID: 141277111}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1403602109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1403602105}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6df8a1dc83a339488bde0e140b84587, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConveyorGenerator
+  conveyorPrefab: {fileID: 5249111497263041826, guid: 56ce8cacf0c653e45b01111b34138852, type: 3}
+  itemPrefab: {fileID: 8173253397012982151, guid: 3dbfb092fe4492e4485327167ae520ed, type: 3}
+  size: {x: 15, y: 24}
+  _cellOffset: {x: 1.7, y: -0.2}
+  itemsToGenerate:
+  - ItemData: {fileID: 11400000, guid: 73932c9183846c345b9d77fec2012e96, type: 2}
+    Quantity: 10
+  - ItemData: {fileID: 11400000, guid: 4d078765016d8764989e94cefba96660, type: 2}
+    Quantity: 1
+  - ItemData: {fileID: 11400000, guid: c3924e684dbd0de4da4d3c63c32a0737, type: 2}
+    Quantity: 1
+  - ItemData: {fileID: 11400000, guid: e946112052facd449845783d09c74ec4, type: 2}
+    Quantity: 1
+  - ItemData: {fileID: 11400000, guid: 2f658d7c0e6e1434c92f5a3fd6c8ed65, type: 2}
+    Quantity: 1
+  conveyorVerticalSprite: {fileID: 1205976306744820343, guid: f5295a02b01d62340b6645c8e71649dc, type: 3}
+  conveyorHorizontalSprite: {fileID: 5117492711542540801, guid: 2ecdd37baa1d9504b882cec6a9d5ba55, type: 3}
+  conveyorTopRightSprite: {fileID: -5896020910982310487, guid: d9f6b01cb6ec3024c846e0573b8f7c4c, type: 3}
+  conveyorTopLeftSprite: {fileID: 2242620502930966890, guid: 6efafd5a0df68434c94f47f76a6aa4d9, type: 3}
+  conveyorBottomRightSprite: {fileID: -8486201947785919162, guid: 4000bc7ef2394ae418366905c036c5af, type: 3}
+  conveyorBottomLeftSprite: {fileID: 48733439491733746, guid: 1a6fd05bd7378c64ea2fe837b6841667, type: 3}
 --- !u!1 &1569909422
 GameObject:
   m_ObjectHideFlags: 0

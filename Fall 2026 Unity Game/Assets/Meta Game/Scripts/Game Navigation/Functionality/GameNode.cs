@@ -24,6 +24,8 @@ public class GameNode : MonoBehaviour
         if(collision.CompareTag("Player"))
         {
             collision.GetComponent<MetaPlayerMovement>().Selected.AddListener(LoadScene);
+            float hoverFade = 5f;
+            collision.GetComponent<SmoothColor>().ChangeAlpha(hoverFade,1);
         }
     }
 
@@ -42,6 +44,7 @@ public class GameNode : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             collision.GetComponent<MetaPlayerMovement>().Selected.RemoveAllListeners();
+            collision.GetComponent<SmoothColor>().Restore(1f);
         }
     }
 

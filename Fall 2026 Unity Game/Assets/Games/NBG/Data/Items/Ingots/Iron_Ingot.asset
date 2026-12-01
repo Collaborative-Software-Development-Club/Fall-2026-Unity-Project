@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProcessableData
   text: Iron Ingot
   value: 0
-  icon: {fileID: 0}
+  icon: {fileID: -4773232605451315250, guid: 5731e054a819c204b8c803e4b1152316, type: 3}
   type: 2
   rarity: 1
   isConsumable: 0

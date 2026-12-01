@@ -819,7 +819,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 695256b545da9294ea85d5063f4cec74, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.6
+  m_Volume: 0.165
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -2550,7 +2550,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CADE_UIManager
   rulesText: {fileID: 2050271683503739824}
-  rulesPanel: {fileID: 0}
+  rulesPanel: {fileID: 2715976165269750514}
   notificationIcon: {fileID: 4440768761047670487}
 --- !u!1 &6387179844253431006
 GameObject:

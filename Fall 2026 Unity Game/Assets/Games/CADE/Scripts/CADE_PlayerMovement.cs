@@ -84,12 +84,17 @@ public class CADE_PlayerMovement : MonoBehaviour
     private bool isInvSticky = false;
     private bool isTouchingNorm = false;
 
-    public UnityEvent<int> OnMoonGravityRuleDiscovery;
+    public UnityEvent<int> OnMoonGravityRuleDiscovery = new UnityEvent<int>();
     private bool hasMoonGravity = false;
+
+    public UnityEvent<int> OnPlayerSmallRuleDiscovery = new UnityEvent<int>();
+
+    public UnityEvent<int> LimitedWallJumpRuleDiscovery = new UnityEvent<int>();
+
+    public UnityEvent<int> LeftRightInvertedDiscovery = new UnityEvent<int>();
 
     // Variables for random rules
     private bool invertXMov = false;
-    private bool invertYMov = false;
 
     [SerializeField] private float maxDashTime = 2f;
     private float dashTimer;
@@ -182,6 +187,8 @@ public class CADE_PlayerMovement : MonoBehaviour
         verticalMovement = context.ReadValue<Vector2>().y;
 
         if (invertXMov) {
+            Debug.Log("Inverting movement");
+            LeftRightInvertedDiscovery.Invoke((int)CADE_RandomRulesList.DashRules.LeftRightInverted);
             horizontalMovement *= -1f;
             verticalMovement *= -1f;
         }
@@ -214,7 +221,7 @@ public class CADE_PlayerMovement : MonoBehaviour
         { 
             CADE_Jump.Wall_Jump(rb, jumpHeight, ref coyoteTimeCounter, ref jumpReleased,
                 ref extraJumpsRemaining, ref wallJumpsRemaining, wallJumpsMax, ref extraJumps, ref wallJumpLockCounter, ref wallJumpLockTime,
-                wallJumpForceX, wallJumpForceY, isWallSliding, isTouchingWallLeft, isTouchingWallRight, OnLose);
+                wallJumpForceX, wallJumpForceY, isWallSliding, isTouchingWallLeft, isTouchingWallRight, OnLose, LimitedWallJumpRuleDiscovery);
         }
         else if (!isSticky && !isInvSticky && !itemManager.inv_DoubleJumpFlag)
         {
@@ -335,13 +342,14 @@ public class CADE_PlayerMovement : MonoBehaviour
     public void BabyMode()
     {
         transform.localScale = new Vector2(0.5f, 0.5f);
+
+        OnPlayerSmallRuleDiscovery.Invoke((int)CADE_RandomRulesList.WallJumpRules.TinyPlayer);
     }
     
     // random rules
     public void invertXMovement() {
+        Debug.Log("Set x movement inversion");
         invertXMov = true;
     }
-    public void invertYMovement() {
-        invertYMov = true;
-    }
+
 }

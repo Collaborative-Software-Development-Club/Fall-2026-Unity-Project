@@ -48,7 +48,7 @@ public class GameStateManager : MonoBehaviour
             g.SetActive(true);
         }
 
-
+        CADE_DeathCounter.RegisterDeath();
     }
 
     private void HardResetLevel()

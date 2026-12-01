@@ -22,7 +22,6 @@ public class CADE_RuleUIManager : MonoBehaviour
 
     public void NewRuleAdded(int ruleId, string ruleDesc)
     {
-
         AllRules.Add(ruleId, ruleDesc);
         Debug.Log("Successfully Added rule: " + ruleId);
     }
@@ -39,6 +38,8 @@ public class CADE_RuleUIManager : MonoBehaviour
         DiscoveredRules = new Dictionary<int, string>();
         SeenRules = new Dictionary<int, string>();
         rulesText.text = string.Empty;
+
+        Debug.Log("All rules : " + AllRules.Count);
     }
 
     // Update is called once per frame
@@ -48,6 +49,7 @@ public class CADE_RuleUIManager : MonoBehaviour
         if (!DiscoveredRules.ContainsKey(ruleId))
         {
             DiscoveredRules.Add(ruleId, AllRules[ruleId]);
+            Debug.Log("Added discovered rules " + ruleId);
 
             if ((DiscoveredRules.Count > SeenRules.Count) && !rulesPanel.gameObject.activeSelf)
             {

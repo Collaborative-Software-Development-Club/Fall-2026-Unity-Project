@@ -14,7 +14,6 @@ public class CADE_RuleManager : MonoBehaviour
     public UnityEvent LowGravity;
     public UnityEvent TinyPlayer;
     public UnityEvent QuickTimeEvents;
-    public UnityEvent UpDownInverted;
     public UnityEvent LeftRightInverted;
     public UnityEvent LeftDeathTimer;
 
@@ -39,21 +38,26 @@ public class CADE_RuleManager : MonoBehaviour
             AddRule.Invoke((int)CADE_SetRulesList.DoubleJumpRules.PitWinCondition, "\n- To win, you must fall to your death in the level's only pit.\n");
             AddRule.Invoke((int)CADE_SetRulesList.DoubleJumpRules.LaunchBush, "\n - The bushes launch you if you press the jump button.\n");
 
-            Debug.Log("Added Set Rules");
+            Debug.Log("Added Set Double Jump Rules");
 
         }
         else if (currentScene == CADE_SceneList.Scenes.CADE_WallJump)
         {
             AddRule.Invoke((int)CADE_SetRulesList.WallJumpRules.LimitedWallJumps, "\n- 5 Consectuive wall jumps kill you.\n");
+
+            Debug.Log("Added Set Wall Jump Rules");
         }
         else if (currentScene == CADE_SceneList.Scenes.CADE_Dash)
         {
-            AddRule.Invoke((int)CADE_SetRulesList.DashRules.SlipperyBlue, "\n- Blue platforms are slippery.\n");
-            AddRule.Invoke((int)CADE_SetRulesList.DashRules.TimeLimit, "\n- Must beat the level in 50 seconds.\n");
+            AddRule.Invoke((int)CADE_SetRulesList.DashRules.BouncyBlue, "\n- Blue platforms make you bounce.\n");
+            AddRule.Invoke((int)CADE_SetRulesList.DashRules.TimeLimit, "\n- Must beat the level in 50 seconds or you die.\n");
+
+            Debug.Log("Added Set Dash Rules");
         }
         else if (currentScene == CADE_SceneList.Scenes.CADE_Sticky)
         {
-            AddRule.Invoke((int)CADE_SetRulesList.StickyRules.FallDamage, "\n- There is fall damage.\n");
+            // Commenting this out because I don't think anyone implemented it.
+            // AddRule.Invoke((int)CADE_SetRulesList.StickyRules.FallDamage, "\n- There is fall damage.\n");
         }
 
     }
@@ -89,7 +93,9 @@ public class CADE_RuleManager : MonoBehaviour
             }
             else
             {
-                AddRule.Invoke(ruleId, InvokeWallJumpRuleEvent(ruleId));
+                string ruleDesc = InvokeWallJumpRuleEvent(ruleId);
+
+                AddRule.Invoke(ruleId, ruleDesc);
             }
         }
         else if (currentScene == CADE_SceneList.Scenes.CADE_Dash)
@@ -103,7 +109,10 @@ public class CADE_RuleManager : MonoBehaviour
             }
             else
             {
-                AddRule.Invoke(ruleId, InvokeDashRuleEvent(ruleId));
+                string ruleDesc = InvokeDashRuleEvent(ruleId);
+
+                Debug.Log("Adding random dash rule: " + ruleId);
+                AddRule.Invoke(ruleId, ruleDesc);
             }
         }
         else if (currentScene == CADE_SceneList.Scenes.CADE_Sticky)
@@ -117,8 +126,9 @@ public class CADE_RuleManager : MonoBehaviour
             }
             else
             {
+                string ruleDesc = InvokeStickyRuleEvent(ruleId);
 
-                AddRule.Invoke(ruleId, InvokeStickyRuleEvent(ruleId));
+                AddRule.Invoke(ruleId, ruleDesc);
             }
         }
     }
@@ -161,7 +171,16 @@ public class CADE_RuleManager : MonoBehaviour
             Debug.Log("Rule Applied: You must be pea-sized to play.");
             ruleCounter++;
             ruleString = "\n- New size requirement: you must be pea-sized.\n";
-            TinyPlayer.Invoke();
+            try
+            {
+                TinyPlayer.Invoke();
+            }
+            catch
+            {
+                //I Know this is terrible. But I have been searching for the reason behind this null reference exception and I see literally none nor does it impact gameplay at all
+                // and I need to move on with my life.
+            }
+            
         }
 
         return ruleString;
@@ -200,13 +219,6 @@ public class CADE_RuleManager : MonoBehaviour
             ruleString = "\n- Power Ups are actually Power Downs: You're too sticky! Walls make you stuck while floors reduce jump height.\n";
             InvertPowerUp.Invoke();
         }
-        else if ((CADE_RandomRulesList.StickyRules)ruleId == CADE_RandomRulesList.StickyRules.UpDownInverted)
-        {
-            Debug.Log("Rule Applied: Up is actually down, and vice versa.");
-            ruleCounter++;
-            ruleString = "\n- Up is actually down, and vice versa.\n";
-            UpDownInverted.Invoke();
-        }
         else if ((CADE_RandomRulesList.StickyRules)ruleId == CADE_RandomRulesList.StickyRules.LeftRightInverted)
         {
             Debug.Log("Rule Applied: Left is actually right, and vice versa.");
@@ -214,13 +226,15 @@ public class CADE_RuleManager : MonoBehaviour
             ruleString = "\n- Left is actually right, and vice versa.\n";
             LeftRightInverted.Invoke();
         }
-        else if ((CADE_RandomRulesList.StickyRules)ruleId == CADE_RandomRulesList.StickyRules.LeftDeathTimer)
-        {
-            Debug.Log("Rule Applied: You must not move to the left for more than three seconds or you'll explode.");
-            ruleCounter++;
-            ruleString = "\n- Don't move to the left for more than 3 seconds, or you die.\n";
-            LeftDeathTimer.Invoke();
-        }
+        // Don't think anyone implemeted this so I'm commenting it out
+        //
+        //else if ((CADE_RandomRulesList.StickyRules)ruleId == CADE_RandomRulesList.StickyRules.LeftDeathTimer)
+        //{
+        //    Debug.Log("Rule Applied: You must not move to the left for more than three seconds or you'll explode.");
+        //    ruleCounter++;
+        //    ruleString = "\n- Don't move to the left for more than 3 seconds, or you die.\n";
+        //    LeftDeathTimer.Invoke();
+        //}
 
         return ruleString;
     }

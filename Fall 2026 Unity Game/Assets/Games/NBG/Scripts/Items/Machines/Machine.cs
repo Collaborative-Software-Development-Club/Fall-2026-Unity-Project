@@ -176,7 +176,7 @@ public class Machine : Item, IConveyorable
         if (areRecipesOneToOne)
             _processor = new SingleItemProcessor(machineData.recipes);
         else
-            _processor = new MultiItemProcessor();
+            _processor = new MultiItemProcessor(machineData.recipes);
 
         Output.OnItemAdded += (ItemQuantity itemQuantity) =>
         {
