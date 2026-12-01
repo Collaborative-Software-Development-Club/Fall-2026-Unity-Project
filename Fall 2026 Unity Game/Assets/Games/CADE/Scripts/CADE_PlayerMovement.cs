@@ -91,6 +91,8 @@ public class CADE_PlayerMovement : MonoBehaviour
 
     public UnityEvent<int> LimitedWallJumpRuleDiscovery = new UnityEvent<int>();
 
+    public UnityEvent<int> LeftRightInvertedDiscovery = new UnityEvent<int>();
+
     // Variables for random rules
     private bool invertXMov = false;
     private bool invertYMov = false;
@@ -186,6 +188,7 @@ public class CADE_PlayerMovement : MonoBehaviour
         verticalMovement = context.ReadValue<Vector2>().y;
 
         if (invertXMov) {
+            Debug.Log("Inverting movement");
             horizontalMovement *= -1f;
             verticalMovement *= -1f;
         }

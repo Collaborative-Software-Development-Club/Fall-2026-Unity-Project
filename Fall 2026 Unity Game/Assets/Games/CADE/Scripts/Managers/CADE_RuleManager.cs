@@ -50,8 +50,8 @@ public class CADE_RuleManager : MonoBehaviour
         }
         else if (currentScene == CADE_SceneList.Scenes.CADE_Dash)
         {
-            AddRule.Invoke((int)CADE_SetRulesList.DashRules.SlipperyBlue, "\n- Blue platforms are slippery.\n");
-            AddRule.Invoke((int)CADE_SetRulesList.DashRules.TimeLimit, "\n- Must beat the level in 50 seconds.\n");
+            AddRule.Invoke((int)CADE_SetRulesList.DashRules.BouncyBlue, "\n- Blue platforms make you bounce.\n");
+            AddRule.Invoke((int)CADE_SetRulesList.DashRules.TimeLimit, "\n- Must beat the level in 50 seconds or you die.\n");
 
             Debug.Log("Added Set Dash Rules");
         }
@@ -111,6 +111,7 @@ public class CADE_RuleManager : MonoBehaviour
             {
                 string ruleDesc = InvokeDashRuleEvent(ruleId);
 
+                Debug.Log("Adding random dash rule: " + ruleId);
                 AddRule.Invoke(ruleId, ruleDesc);
             }
         }

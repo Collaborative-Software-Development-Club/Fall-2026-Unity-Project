@@ -119,6 +119,17 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &41563145 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2439160132660191086, guid: 5ce50fa286b301e478520cc1cb35d81b, type: 3}
+  m_PrefabInstance: {fileID: 690295855}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 514ab86018c90c143a5f07a2bc8d80fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CADE_RuleManager
 --- !u!1 &204175152
 GameObject:
   m_ObjectHideFlags: 0
@@ -7543,6 +7554,7 @@ GameObject:
   - component: {fileID: 739963452}
   - component: {fileID: 739963451}
   - component: {fileID: 739963450}
+  - component: {fileID: 739963453}
   m_Layer: 0
   m_Name: Bounce
   m_TagString: Untagged
@@ -9201,6 +9213,33 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!114 &739963453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 739963448}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b952c397a247440a7d85e48c954779, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CADE_BounceEventRaiser
+  OnBouncyPlatformEventDiscovery:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8953619349583459976}
+        m_TargetAssemblyTypeName: CADE_RuleUIManager, Assembly-CSharp
+        m_MethodName: OnDiscoverNewRule
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &967716598
 GameObject:
   m_ObjectHideFlags: 0
@@ -9406,6 +9445,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8709839289420254693, guid: ab51644000ce7cb4fa008e24bc90d0fa, type: 3}
+      propertyPath: InvertedItemRuleDiscovery.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8709839289420254693, guid: ab51644000ce7cb4fa008e24bc90d0fa, type: 3}
+      propertyPath: InvertedItemRuleDiscovery.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8851198321790338982, guid: ab51644000ce7cb4fa008e24bc90d0fa, type: 3}
       propertyPath: m_Name
       value: ItemManager
@@ -9485,14 +9532,14 @@ PrefabInstance:
     - target: {fileID: 1206403069656604069, guid: 0bab1265d43a8974f9a492e267ac6740, type: 3}
       propertyPath: ruleManager
       value: 
-      objectReference: {fileID: 2439160132660191086, guid: 5ce50fa286b301e478520cc1cb35d81b, type: 3}
+      objectReference: {fileID: 41563145}
     - target: {fileID: 1206403069656604069, guid: 0bab1265d43a8974f9a492e267ac6740, type: 3}
       propertyPath: currentScene
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1206403069656604069, guid: 0bab1265d43a8974f9a492e267ac6740, type: 3}
       propertyPath: entitiesToReset.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1206403069656604069, guid: 0bab1265d43a8974f9a492e267ac6740, type: 3}
       propertyPath: 'entitiesToReset.Array.data[0]'
@@ -9661,9 +9708,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b64db3e83735a5e16816d4584298a639, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CADE_DashTimer
-  time: 5
+  time: 50
   timerText: {fileID: 1942222984}
   OnDeath: {fileID: 11400000, guid: a056e1cc41f33874f9ec98feeb9057b0, type: 2}
+  GameTimerDiscovery:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8953619349583459976}
+        m_TargetAssemblyTypeName: CADE_RuleUIManager, Assembly-CSharp
+        m_MethodName: OnDiscoverNewRule
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!4 &46219906299285348
 Transform:
   m_ObjectHideFlags: 0
@@ -9691,6 +9753,30 @@ PrefabInstance:
       propertyPath: itemManager
       value: 
       objectReference: {fileID: 1448722176}
+    - target: {fileID: 439739213925920962, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
+      propertyPath: LeftRightInvertedDiscovery.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 439739213925920962, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
+      propertyPath: LeftRightInvertedDiscovery.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8953619349583459976}
+    - target: {fileID: 439739213925920962, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
+      propertyPath: LeftRightInvertedDiscovery.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 439739213925920962, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
+      propertyPath: LeftRightInvertedDiscovery.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnDiscoverNewRule
+      objectReference: {fileID: 0}
+    - target: {fileID: 439739213925920962, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
+      propertyPath: LeftRightInvertedDiscovery.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CADE_RuleUIManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 439739213925920962, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
+      propertyPath: LeftRightInvertedDiscovery.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 2706126261876000000, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.411055
@@ -17993,8 +18079,24 @@ PrefabInstance:
       value: OnGetItem
       objectReference: {fileID: 0}
     - target: {fileID: 8611061198111753668, guid: 1584ae41ae2a4ca43aac8d934b97f3a4, type: 3}
+      propertyPath: InvertedItemRuleDiscovery.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8953619349583459976}
+    - target: {fileID: 8611061198111753668, guid: 1584ae41ae2a4ca43aac8d934b97f3a4, type: 3}
       propertyPath: InvertedItemRuleDiscovery.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8611061198111753668, guid: 1584ae41ae2a4ca43aac8d934b97f3a4, type: 3}
+      propertyPath: InvertedItemRuleDiscovery.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnDiscoverNewRule
+      objectReference: {fileID: 0}
+    - target: {fileID: 8611061198111753668, guid: 1584ae41ae2a4ca43aac8d934b97f3a4, type: 3}
+      propertyPath: InvertedItemRuleDiscovery.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CADE_RuleUIManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8611061198111753668, guid: 1584ae41ae2a4ca43aac8d934b97f3a4, type: 3}
+      propertyPath: InvertedItemRuleDiscovery.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18111,6 +18213,34 @@ PrefabInstance:
     - target: {fileID: 2399625510323886910, guid: 724c43bdda2fed9439fa93bed90be88e, type: 3}
       propertyPath: m_Name
       value: UI
+      objectReference: {fileID: 0}
+    - target: {fileID: 3575761746407478706, guid: 724c43bdda2fed9439fa93bed90be88e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3575761746407478706, guid: 724c43bdda2fed9439fa93bed90be88e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3575761746407478706, guid: 724c43bdda2fed9439fa93bed90be88e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 8953619349583459976}
+    - target: {fileID: 3575761746407478706, guid: 724c43bdda2fed9439fa93bed90be88e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3575761746407478706, guid: 724c43bdda2fed9439fa93bed90be88e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: ToggleOpenRulesList
+      objectReference: {fileID: 0}
+    - target: {fileID: 3575761746407478706, guid: 724c43bdda2fed9439fa93bed90be88e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: CADE_RuleUIManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3575761746407478706, guid: 724c43bdda2fed9439fa93bed90be88e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 5750851866245509533, guid: 724c43bdda2fed9439fa93bed90be88e, type: 3}
       propertyPath: m_AnchoredPosition.x

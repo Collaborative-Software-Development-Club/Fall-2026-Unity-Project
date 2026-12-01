@@ -38,6 +38,8 @@ public class CADE_RuleUIManager : MonoBehaviour
         DiscoveredRules = new Dictionary<int, string>();
         SeenRules = new Dictionary<int, string>();
         rulesText.text = string.Empty;
+
+        Debug.Log("All rules : " + AllRules.Count);
     }
 
     // Update is called once per frame
@@ -46,8 +48,8 @@ public class CADE_RuleUIManager : MonoBehaviour
         // Only do if rule is not already there
         if (!DiscoveredRules.ContainsKey(ruleId))
         {
-            Debug.Log("Heeeere");
             DiscoveredRules.Add(ruleId, AllRules[ruleId]);
+            Debug.Log("Added discovered rules " + ruleId);
 
             if ((DiscoveredRules.Count > SeenRules.Count) && !rulesPanel.gameObject.activeSelf)
             {

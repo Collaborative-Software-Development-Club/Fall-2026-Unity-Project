@@ -10,11 +10,17 @@ public class CADE_DashTimer : MonoBehaviour {
     
     [SerializeField] private GameEvent OnDeath;
 
-    private float timer;
+    public UnityEvent<int> GameTimerDiscovery;
 
-    private void Start() {
+    private float timer;
+    private bool discoveredTimer = false;
+
+    private void Start()
+    {
         timer = time;
         OnDeath.OnEventRaised += resetTimer;
+
+        GameTimerDiscovery ??= new UnityEvent<int>();
     }
 
     private void Update() {
@@ -23,6 +29,12 @@ public class CADE_DashTimer : MonoBehaviour {
 
         if (timer <= 0) {
             OnDeath.Raise();
+        }
+
+        if (!discoveredTimer && Mathf.Round(timer) == Mathf.Round(time) - 1)
+        {
+            discoveredTimer = true;
+            GameTimerDiscovery.Invoke((int)CADE_SetRulesList.DashRules.TimeLimit);
         }
     }
 

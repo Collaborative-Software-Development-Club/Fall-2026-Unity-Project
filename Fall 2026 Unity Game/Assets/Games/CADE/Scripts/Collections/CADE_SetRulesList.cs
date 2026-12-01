@@ -15,8 +15,8 @@ namespace CADE_SetRulesList
 
     public enum DashRules
     {
-        SlipperyBlue = -8, 
-        TimeLimit = -7
+        BouncyBlue = -10, 
+        TimeLimit = -9
     }
 
     public enum StickyRules
