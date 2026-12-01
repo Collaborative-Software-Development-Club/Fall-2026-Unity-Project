@@ -95,7 +95,6 @@ public class CADE_PlayerMovement : MonoBehaviour
 
     // Variables for random rules
     private bool invertXMov = false;
-    private bool invertYMov = false;
 
     [SerializeField] private float maxDashTime = 2f;
     private float dashTimer;
@@ -352,7 +351,5 @@ public class CADE_PlayerMovement : MonoBehaviour
         Debug.Log("Set x movement inversion");
         invertXMov = true;
     }
-    public void invertYMovement() {
-        invertYMov = true;
-    }
+
 }

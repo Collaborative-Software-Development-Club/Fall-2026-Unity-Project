@@ -14,7 +14,6 @@ public class CADE_RuleManager : MonoBehaviour
     public UnityEvent LowGravity;
     public UnityEvent TinyPlayer;
     public UnityEvent QuickTimeEvents;
-    public UnityEvent UpDownInverted;
     public UnityEvent LeftRightInverted;
     public UnityEvent LeftDeathTimer;
 
@@ -218,13 +217,6 @@ public class CADE_RuleManager : MonoBehaviour
             ruleCounter++;
             ruleString = "\n- Power Ups are actually Power Downs: You're too sticky! Walls make you stuck while floors reduce jump height.\n";
             InvertPowerUp.Invoke();
-        }
-        else if ((CADE_RandomRulesList.StickyRules)ruleId == CADE_RandomRulesList.StickyRules.UpDownInverted)
-        {
-            Debug.Log("Rule Applied: Up is actually down, and vice versa.");
-            ruleCounter++;
-            ruleString = "\n- Up is actually down, and vice versa.\n";
-            UpDownInverted.Invoke();
         }
         else if ((CADE_RandomRulesList.StickyRules)ruleId == CADE_RandomRulesList.StickyRules.LeftRightInverted)
         {
