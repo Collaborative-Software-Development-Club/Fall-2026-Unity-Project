@@ -592,8 +592,8 @@ MonoBehaviour:
   database: {fileID: 11400000, guid: f011746af555e024690a809e58bc9aac, type: 2}
   buttonPrefab: {fileID: 9186951085336279209, guid: d95cd9395cc696940bff21cffc9dfb73, type: 3}
   radius: 4
-  spawnDelay: 1
-  growthTime: 3
+  spawnDelay: 5.334
+  growthTime: 4.824
 --- !u!4 &781300378
 Transform:
   m_ObjectHideFlags: 0

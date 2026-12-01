@@ -47,6 +47,7 @@ public class GameMenuManager : MonoBehaviour
         foreach (var gameNode in gameNodes)
         {
             gameNode.GetComponent<SmoothScale>().ChangeScale(Vector3.one, growthTime);
+            gameNode.GetComponent<SFXPlayer>().PlayAudioClip("appear",0.1f);
             yield return new WaitForSeconds(spawnDelay);
         }
         
