@@ -1,2 +1,19 @@
 fileFormatVersion: 2
 guid: a6df8a1dc83a339488bde0e140b84587
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - conveyorPrefab: {fileID: 5249111497263041826, guid: 56ce8cacf0c653e45b01111b34138852, type: 3}
+  - itemPrefab: {fileID: 8173253397012982151, guid: 3dbfb092fe4492e4485327167ae520ed, type: 3}
+  - conveyorVerticalSprite: {fileID: 1205976306744820343, guid: f5295a02b01d62340b6645c8e71649dc, type: 3}
+  - conveyorHorizontalSprite: {fileID: 5117492711542540801, guid: 2ecdd37baa1d9504b882cec6a9d5ba55, type: 3}
+  - conveyorTopRightSprite: {fileID: -5896020910982310487, guid: d9f6b01cb6ec3024c846e0573b8f7c4c, type: 3}
+  - conveyorTopLeftSprite: {fileID: 2242620502930966890, guid: 6efafd5a0df68434c94f47f76a6aa4d9, type: 3}
+  - conveyorBottomRightSprite: {fileID: -8486201947785919162, guid: 4000bc7ef2394ae418366905c036c5af, type: 3}
+  - conveyorBottomLeftSprite: {fileID: 48733439491733746, guid: 1a6fd05bd7378c64ea2fe837b6841667, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

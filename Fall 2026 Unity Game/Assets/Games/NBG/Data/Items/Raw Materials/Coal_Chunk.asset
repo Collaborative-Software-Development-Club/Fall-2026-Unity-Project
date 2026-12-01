@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProcessableData
   text: Coal Chunk
   value: 0
-  icon: {fileID: 0}
+  icon: {fileID: -9130082864088585918, guid: aaf336a828eb3eb4ab5e8c8b7479688b, type: 3}
   type: 2
   rarity: 1
   isConsumable: 0

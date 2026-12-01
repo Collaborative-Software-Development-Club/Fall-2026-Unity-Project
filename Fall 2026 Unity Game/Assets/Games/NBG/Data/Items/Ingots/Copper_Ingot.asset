@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProcessableData
   text: Copper Ingot
   value: 0
-  icon: {fileID: 0}
+  icon: {fileID: -7635352488594530890, guid: 0fc9277bcbaa9eb4b9603f11180b1714, type: 3}
   type: 2
   rarity: 2
   isConsumable: 0

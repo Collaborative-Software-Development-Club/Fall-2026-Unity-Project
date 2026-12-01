@@ -16,12 +16,23 @@ public class ConveyorGenerator : MonoBehaviour
     {
         ItemPrefab = itemPrefab;
     }
-    private Vector2Int size = new Vector2Int(40, 20);
+    
+    [Header("Generation Settings")]
+    [SerializeField]private Vector2Int size = new Vector2Int(20, 5);
+    [SerializeField] private Vector2 _cellOffset = new Vector2(-20, -5);
     
     private List<ConveyorSection> _chain = new();
     private List<ConveyorRenderer> _conveyorRenderers = new();
     public List<ItemDataQuantity> itemsToGenerate = new();
 
+    [Header("Conveyor Sprites")]
+    [SerializeField] private Sprite conveyorVerticalSprite;
+    [SerializeField] private Sprite conveyorHorizontalSprite;
+    [SerializeField] private Sprite conveyorTopRightSprite;
+    [SerializeField] private Sprite conveyorTopLeftSprite;
+    [SerializeField] private Sprite conveyorBottomRightSprite;
+    [SerializeField] private Sprite conveyorBottomLeftSprite;
+    
     private void Start()
     {
         GenerateConveyors();
@@ -48,7 +59,7 @@ public class ConveyorGenerator : MonoBehaviour
                 Conveyor conveyor = new Conveyor();
                
                 ConveyorRenderer conveyorRenderer = Instantiate(conveyorPrefab).GetComponent<ConveyorRenderer>();
-                conveyorRenderer.transform.position = new Vector3(transform.position.x + x, transform.position.y + y, 0);
+                conveyorRenderer.transform.position = new Vector3(transform.position.x + x + (_cellOffset.x * x), transform.position.y + y + (_cellOffset.y * y), 0);
                 
                 conveyorRenderer.SetConveyor(conveyor);
                 _conveyorRenderers.Add(conveyorRenderer);
@@ -58,13 +69,44 @@ public class ConveyorGenerator : MonoBehaviour
                 Vector2 moveDir = Vector2.zero;
 
                 if (y == 0 && x != size.x - 1)
+                {
                     moveDir = Vector2.right;
+                    conveyorRenderer.SetSprite(conveyorHorizontalSprite);
+                }
                 else if (x == size.x - 1 && y != size.y - 1)
+                {
                     moveDir = Vector2.up;
+                    conveyorRenderer.SetSprite(conveyorVerticalSprite);
+                }
                 else if (y == size.y - 1 && x != 0)
+                {
                     moveDir = Vector2.left;
+                    conveyorRenderer.SetSprite(conveyorHorizontalSprite);
+                }
                 else if (x == 0)
+                {
                     moveDir = Vector2.down;
+                    conveyorRenderer.SetSprite(conveyorVerticalSprite);
+                }
+                
+                // Texture Corners / Special Cases
+                if (y == 0 && x == 0)
+                {
+                    conveyorRenderer.SetSprite(conveyorBottomLeftSprite);
+                }
+                else if (y == size.y - 1 && x == 0)
+                {
+                    conveyorRenderer.SetSprite(conveyorTopLeftSprite);
+                }
+                else if (y == 0 && x == size.x - 1)
+                {
+                    conveyorRenderer.SetSprite(conveyorBottomRightSprite);
+                }
+                else if (y == size.y - 1 && x == size.x - 1)
+                {
+                    conveyorRenderer.SetSprite(conveyorTopRightSprite);
+                }
+
 
                 conveyorRenderer.SetDirection(moveDir);
                    
