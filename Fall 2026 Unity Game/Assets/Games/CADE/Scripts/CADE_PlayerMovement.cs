@@ -189,6 +189,7 @@ public class CADE_PlayerMovement : MonoBehaviour
 
         if (invertXMov) {
             Debug.Log("Inverting movement");
+            LeftRightInvertedDiscovery.Invoke((int)CADE_RandomRulesList.DashRules.LeftRightInverted);
             horizontalMovement *= -1f;
             verticalMovement *= -1f;
         }
