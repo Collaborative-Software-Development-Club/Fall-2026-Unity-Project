@@ -39,7 +39,7 @@ public class CADE_RuleManager : MonoBehaviour
             AddRule.Invoke((int)CADE_SetRulesList.DoubleJumpRules.PitWinCondition, "\n- To win, you must fall to your death in the level's only pit.\n");
             AddRule.Invoke((int)CADE_SetRulesList.DoubleJumpRules.LaunchBush, "\n - The bushes launch you if you press the jump button.\n");
 
-            Debug.Log("Added Set Rules");
+            Debug.Log("Added Set Double Jump Rules");
 
         }
         else if (currentScene == CADE_SceneList.Scenes.CADE_WallJump)
@@ -52,6 +52,8 @@ public class CADE_RuleManager : MonoBehaviour
         {
             AddRule.Invoke((int)CADE_SetRulesList.DashRules.SlipperyBlue, "\n- Blue platforms are slippery.\n");
             AddRule.Invoke((int)CADE_SetRulesList.DashRules.TimeLimit, "\n- Must beat the level in 50 seconds.\n");
+
+            Debug.Log("Added Set Dash Rules");
         }
         else if (currentScene == CADE_SceneList.Scenes.CADE_Sticky)
         {
@@ -172,7 +174,7 @@ public class CADE_RuleManager : MonoBehaviour
             {
                 TinyPlayer.Invoke();
             }
-            catch (Exception ex)
+            catch
             {
                 //I Know this is terrible. But I have been searching for the reason behind this null reference exception and I see literally none nor does it impact gameplay at all
                 // and I need to move on with my life.

@@ -345,6 +345,7 @@ public class CADE_PlayerMovement : MonoBehaviour
     
     // random rules
     public void invertXMovement() {
+        Debug.Log("Set x movement inversion");
         invertXMov = true;
     }
     public void invertYMovement() {
