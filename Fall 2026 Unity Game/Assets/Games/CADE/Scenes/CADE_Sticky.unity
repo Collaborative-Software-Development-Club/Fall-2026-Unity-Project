@@ -2975,6 +2975,17 @@ Transform:
   - {fileID: 661395237}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1102839779 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4941541768937122387, guid: 724c43bdda2fed9439fa93bed90be88e, type: 3}
+  m_PrefabInstance: {fileID: 1985540010}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d856515babc16c41b9baa626d609793, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CADE_UIManager
 --- !u!1 &1115283711
 GameObject:
   m_ObjectHideFlags: 0
@@ -3321,6 +3332,14 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2439160132660191086, guid: 5ce50fa286b301e478520cc1cb35d81b, type: 3}
+      propertyPath: AddRule.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1102839779}
+    - target: {fileID: 2439160132660191086, guid: 5ce50fa286b301e478520cc1cb35d81b, type: 3}
+      propertyPath: AddRule.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: NewRuleAdded
+      objectReference: {fileID: 0}
+    - target: {fileID: 2439160132660191086, guid: 5ce50fa286b301e478520cc1cb35d81b, type: 3}
       propertyPath: UpDownInverted.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
       objectReference: {fileID: 0}
@@ -3361,12 +3380,20 @@ PrefabInstance:
       value: invertXMovement
       objectReference: {fileID: 0}
     - target: {fileID: 2439160132660191086, guid: 5ce50fa286b301e478520cc1cb35d81b, type: 3}
+      propertyPath: AddRule.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CADE_RuleUIManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2439160132660191086, guid: 5ce50fa286b301e478520cc1cb35d81b, type: 3}
       propertyPath: UpDownInverted.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: CADE_PlayerMovement, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 2439160132660191086, guid: 5ce50fa286b301e478520cc1cb35d81b, type: 3}
       propertyPath: LeftRightInverted.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: CADE_PlayerMovement, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2439160132660191086, guid: 5ce50fa286b301e478520cc1cb35d81b, type: 3}
+      propertyPath: AddRule.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 2439160132660191086, guid: 5ce50fa286b301e478520cc1cb35d81b, type: 3}
       propertyPath: UpDownInverted.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -8873,6 +8900,34 @@ PrefabInstance:
       propertyPath: m_Name
       value: UI
       objectReference: {fileID: 0}
+    - target: {fileID: 3575761746407478706, guid: 724c43bdda2fed9439fa93bed90be88e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3575761746407478706, guid: 724c43bdda2fed9439fa93bed90be88e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3575761746407478706, guid: 724c43bdda2fed9439fa93bed90be88e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1102839779}
+    - target: {fileID: 3575761746407478706, guid: 724c43bdda2fed9439fa93bed90be88e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3575761746407478706, guid: 724c43bdda2fed9439fa93bed90be88e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: ToggleOpenRulesList
+      objectReference: {fileID: 0}
+    - target: {fileID: 3575761746407478706, guid: 724c43bdda2fed9439fa93bed90be88e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: CADE_RuleUIManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3575761746407478706, guid: 724c43bdda2fed9439fa93bed90be88e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 7622402008088198605, guid: 724c43bdda2fed9439fa93bed90be88e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 572.1509
@@ -8988,6 +9043,30 @@ PrefabInstance:
       propertyPath: jumpAction.m_Name
       value: Jump
       objectReference: {fileID: 0}
+    - target: {fileID: 439739213925920962, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
+      propertyPath: LeftRightInvertedDiscovery.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 439739213925920962, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
+      propertyPath: LeftRightInvertedDiscovery.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1102839779}
+    - target: {fileID: 439739213925920962, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
+      propertyPath: LeftRightInvertedDiscovery.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 439739213925920962, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
+      propertyPath: LeftRightInvertedDiscovery.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnDiscoverNewRule
+      objectReference: {fileID: 0}
+    - target: {fileID: 439739213925920962, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
+      propertyPath: LeftRightInvertedDiscovery.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CADE_RuleUIManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 439739213925920962, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
+      propertyPath: LeftRightInvertedDiscovery.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 1200686633295378580, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
       propertyPath: m_ActionEvents.Array.size
       value: 15
@@ -9030,7 +9109,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2706126261876000000, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.65905
+      value: 4.8879995
       objectReference: {fileID: 0}
     - target: {fileID: 2706126261876000000, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
       propertyPath: m_LocalPosition.y
@@ -15856,8 +15935,32 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1693477993}
     - target: {fileID: 8611061198111753668, guid: 1584ae41ae2a4ca43aac8d934b97f3a4, type: 3}
+      propertyPath: InvertedItemRuleDiscovery.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8611061198111753668, guid: 1584ae41ae2a4ca43aac8d934b97f3a4, type: 3}
       propertyPath: OnGetItem.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: OnGetItem
+      objectReference: {fileID: 0}
+    - target: {fileID: 8611061198111753668, guid: 1584ae41ae2a4ca43aac8d934b97f3a4, type: 3}
+      propertyPath: InvertedItemRuleDiscovery.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1102839779}
+    - target: {fileID: 8611061198111753668, guid: 1584ae41ae2a4ca43aac8d934b97f3a4, type: 3}
+      propertyPath: InvertedItemRuleDiscovery.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8611061198111753668, guid: 1584ae41ae2a4ca43aac8d934b97f3a4, type: 3}
+      propertyPath: InvertedItemRuleDiscovery.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnDiscoverNewRule
+      objectReference: {fileID: 0}
+    - target: {fileID: 8611061198111753668, guid: 1584ae41ae2a4ca43aac8d934b97f3a4, type: 3}
+      propertyPath: InvertedItemRuleDiscovery.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CADE_RuleUIManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8611061198111753668, guid: 1584ae41ae2a4ca43aac8d934b97f3a4, type: 3}
+      propertyPath: InvertedItemRuleDiscovery.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

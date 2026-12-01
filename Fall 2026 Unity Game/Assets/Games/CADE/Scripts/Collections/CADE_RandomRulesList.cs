@@ -24,7 +24,7 @@ namespace CADE_RandomRulesList
     public enum StickyRules
     {
         PowerDowns = 0,
-        LeftRightInverted = 2,
-        LeftDeathTimer = 3
+        LeftRightInverted = 1,
+        //LeftDeathTimer = 3
     }
 }

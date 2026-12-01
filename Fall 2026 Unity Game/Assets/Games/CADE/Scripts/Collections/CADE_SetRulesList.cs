@@ -21,6 +21,7 @@ namespace CADE_SetRulesList
 
     public enum StickyRules
     {
-        FallDamage = -8
+        // Don't think anyone implemented this so I'm just commenting it out
+        // FallDamage = -8
     }
 }

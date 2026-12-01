@@ -56,7 +56,8 @@ public class CADE_RuleManager : MonoBehaviour
         }
         else if (currentScene == CADE_SceneList.Scenes.CADE_Sticky)
         {
-            AddRule.Invoke((int)CADE_SetRulesList.StickyRules.FallDamage, "\n- There is fall damage.\n");
+            // Commenting this out because I don't think anyone implemented it.
+            // AddRule.Invoke((int)CADE_SetRulesList.StickyRules.FallDamage, "\n- There is fall damage.\n");
         }
 
     }
@@ -225,13 +226,15 @@ public class CADE_RuleManager : MonoBehaviour
             ruleString = "\n- Left is actually right, and vice versa.\n";
             LeftRightInverted.Invoke();
         }
-        else if ((CADE_RandomRulesList.StickyRules)ruleId == CADE_RandomRulesList.StickyRules.LeftDeathTimer)
-        {
-            Debug.Log("Rule Applied: You must not move to the left for more than three seconds or you'll explode.");
-            ruleCounter++;
-            ruleString = "\n- Don't move to the left for more than 3 seconds, or you die.\n";
-            LeftDeathTimer.Invoke();
-        }
+        // Don't think anyone implemeted this so I'm commenting it out
+        //
+        //else if ((CADE_RandomRulesList.StickyRules)ruleId == CADE_RandomRulesList.StickyRules.LeftDeathTimer)
+        //{
+        //    Debug.Log("Rule Applied: You must not move to the left for more than three seconds or you'll explode.");
+        //    ruleCounter++;
+        //    ruleString = "\n- Don't move to the left for more than 3 seconds, or you die.\n";
+        //    LeftDeathTimer.Invoke();
+        //}
 
         return ruleString;
     }
