@@ -31,7 +31,7 @@ public class GameNode : MonoBehaviour
     {
         if (sceneToLoad == null)
             return;
-
+        sfx.PlayAudioClip("enter");
         StartCoroutine(LoadSceneSequence(player));
     }
 
@@ -73,7 +73,7 @@ public class GameNode : MonoBehaviour
         {
             collision.GetComponent<MetaPlayerMovement>().Selected.RemoveAllListeners();
             collision.GetComponent<SmoothColor>().Restore(1f);
-            sfx.PlayAudioClip("leave", 1f);
+            sfx.PlayAudioClip("leave");
         }
     }
 

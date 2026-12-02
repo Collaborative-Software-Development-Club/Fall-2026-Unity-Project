@@ -616,6 +616,7 @@ MonoBehaviour:
   thumbnailImage: {fileID: 4971339878853901752}
   titleText: {fileID: 2343098460650664480}
   pullStrength: 500
+  fadeOutTime: 1.5
 --- !u!114 &4667827658584655525
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -753,7 +754,9 @@ MonoBehaviour:
   - appear
   - hover
   - leave
+  - enter
   audioClips:
   - {fileID: 8300000, guid: 709739864427f25489e9eb60d801e5a5, type: 3}
   - {fileID: 8300000, guid: bd5d3a2f2c30377429c1042873c9e0b7, type: 3}
   - {fileID: 8300000, guid: 07433227e15cf114a86648117d28f897, type: 3}
+  - {fileID: 8300000, guid: 3282fc47ef5510e42960ff852074eb7e, type: 3}
