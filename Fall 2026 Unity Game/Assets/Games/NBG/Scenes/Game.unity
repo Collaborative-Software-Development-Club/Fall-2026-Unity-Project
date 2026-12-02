@@ -702,8 +702,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ConveyorGenerator
   conveyorPrefab: {fileID: 5249111497263041826, guid: 56ce8cacf0c653e45b01111b34138852, type: 3}
   itemPrefab: {fileID: 8173253397012982151, guid: 3dbfb092fe4492e4485327167ae520ed, type: 3}
-  size: {x: 15, y: 24}
-  _cellOffset: {x: 1.7, y: -0.2}
+  size: {x: 15, y: 15}
+  _cellOffset: {x: 1.7, y: 0.35}
   itemsToGenerate:
   - ItemData: {fileID: 11400000, guid: 73932c9183846c345b9d77fec2012e96, type: 2}
     Quantity: 10
@@ -715,12 +715,12 @@ MonoBehaviour:
     Quantity: 1
   - ItemData: {fileID: 11400000, guid: 2f658d7c0e6e1434c92f5a3fd6c8ed65, type: 2}
     Quantity: 1
-  conveyorVerticalSprite: {fileID: 1205976306744820343, guid: f5295a02b01d62340b6645c8e71649dc, type: 3}
-  conveyorHorizontalSprite: {fileID: 5117492711542540801, guid: 2ecdd37baa1d9504b882cec6a9d5ba55, type: 3}
-  conveyorTopRightSprite: {fileID: -5896020910982310487, guid: d9f6b01cb6ec3024c846e0573b8f7c4c, type: 3}
-  conveyorTopLeftSprite: {fileID: 2242620502930966890, guid: 6efafd5a0df68434c94f47f76a6aa4d9, type: 3}
-  conveyorBottomRightSprite: {fileID: -8486201947785919162, guid: 4000bc7ef2394ae418366905c036c5af, type: 3}
-  conveyorBottomLeftSprite: {fileID: 48733439491733746, guid: 1a6fd05bd7378c64ea2fe837b6841667, type: 3}
+  conveyorVerticalSprite: {fileID: -8374503666061755580, guid: 2db2628c215ce314aafbdcb0dcf9a4af, type: 3}
+  conveyorHorizontalSprite: {fileID: -1657521366555931655, guid: 2973c3cfd89f82249b36459432dd7dbd, type: 3}
+  conveyorTopRightSprite: {fileID: -6146207469758482230, guid: 97cc11a426569824a8b8ec5bff61e3d7, type: 3}
+  conveyorTopLeftSprite: {fileID: -3481894304075406120, guid: 7071322520b38fb4a81cb5fb5cb815b2, type: 3}
+  conveyorBottomRightSprite: {fileID: 3835052086663657146, guid: d0b09b861b4bb094a96521f3c7183c3a, type: 3}
+  conveyorBottomLeftSprite: {fileID: 291929816671603579, guid: d6d63b2d45ef43a49a65e24c28cd4c74, type: 3}
 --- !u!1 &1569909422
 GameObject:
   m_ObjectHideFlags: 0
