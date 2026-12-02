@@ -260,5 +260,7 @@ public class Machine : Item, IConveyorable
         return false;
     }
 
+    public bool IsEmpty() => Input.IsEmpty() && Output.IsEmpty();
+
     #endregion
 }

@@ -81,6 +81,18 @@ public class ConveyorManager : MonoBehaviour
         return false;
     }
 
+    /// <summary>
+    /// Swaps a machine with the given conveyor
+    /// </summary>
+    /// <param name="target">The given machine to replace</param>
+    /// <param name="conveyor">The conveyor to replace it with</param>
+    /// <returns>If the operation succedded</returns>
+    public bool ReplaceMachineWithConveyor(Machine target, Conveyor conveyor)
+    {
+        Debug.LogWarning("Replace machine not implemented");
+        return true;
+    }
+
     public void AddNewChain(List<ConveyorSection> newChain)
     {
         conveyors.Add(newChain);
