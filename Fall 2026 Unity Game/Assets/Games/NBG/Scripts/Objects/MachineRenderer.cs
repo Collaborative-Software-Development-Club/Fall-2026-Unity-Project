@@ -192,8 +192,15 @@ public class MachineRenderer : PlaceableObj
         // of being hidden ("eaten") by a machine with no recipe for it.
         if (!_machine.CanAccept(itemRenderer.Item)) return;
 
-        _touchedItems.Add(itemRenderer);
-        itemRenderer.gameObject.SetActive(false);
+        // Feed the item into the machine's logical inventory. Only consume the visual
+        // item if the machine actually accepted it; otherwise leave it on the belt so
+        // it can't silently vanish. The machine raising OnOutputAdded (via EmptyOutput)
+        // is what spawns the finished item back onto the belt.
+        bool accepted = _machine.AddItemToInput(itemRenderer.Item);
+        if (!accepted) return;
+
+        itemRenderer.DetachFromBelt();
+        Destroy(itemRenderer.gameObject);
     }
     
     private void OnTriggerExit2D(Collider2D other)
