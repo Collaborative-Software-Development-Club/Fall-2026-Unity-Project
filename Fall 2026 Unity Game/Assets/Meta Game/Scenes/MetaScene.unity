@@ -842,8 +842,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SFXPlayer
   audioNames:
   - loop
+  - move
   audioClips:
   - {fileID: 8300000, guid: ebdb22357cab8104cbeb36b3a5d1ea19, type: 3}
+  - {fileID: 8300000, guid: 993393f22fc943040877086af9f7e313, type: 3}
 --- !u!82 &951655363
 AudioSource:
   m_ObjectHideFlags: 0

@@ -12,6 +12,7 @@ public class MetaPlayerMovement : MonoBehaviour
     private Vector2 movement;
     private Rigidbody2D rb;
     private SFXPlayer sfx;
+    private AudioSource moveSfx;
 
 
 
@@ -24,6 +25,7 @@ public class MetaPlayerMovement : MonoBehaviour
         speed = speed + GameCompletion.GamesBeat * 27;
         rb = GetComponent<Rigidbody2D>();
         sfx = GetComponent<SFXPlayer>();
+        moveSfx = GetComponent<AudioSource>();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -36,8 +38,13 @@ public class MetaPlayerMovement : MonoBehaviour
     {
         rb.AddForce(movement * speed * Time.fixedDeltaTime,ForceMode2D.Impulse);
         LoopInBounds();
+        ControlMoveAudio();
     }
 
+    private void ControlMoveAudio()
+    {
+        moveSfx.volume = rb.linearVelocity.magnitude / speed;
+    }
     public void Move(InputAction.CallbackContext context)
     {
         movement = context.ReadValue<Vector2>();
