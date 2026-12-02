@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 
 public class CADE_RuleUIManager : MonoBehaviour
 {
@@ -44,6 +45,13 @@ public class CADE_RuleUIManager : MonoBehaviour
         Debug.Log("All rules : " + AllRules.Count);
     }
 
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.R)) { 
+            ToggleOpenRulesListButton();
+        }
+    }
+
     // Update is called once per frame
     public void OnDiscoverNewRule(int ruleId)
     {
@@ -80,4 +88,26 @@ public class CADE_RuleUIManager : MonoBehaviour
 
         rulesPanelOpen = !rulesPanelOpen;
     }
+
+    public void ToggleOpenRulesListButton() //quick fix very crude
+    {
+        bool open = !rulesPanel.activeSelf;
+        rulesPanel.SetActive(open);
+
+        if (open)
+        {
+            notificationIcon.HideNotification();
+
+            SeenRules.Clear();
+
+            foreach (var rule in DiscoveredRules)
+            {
+                SeenRules.Add(rule.Key, rule.Value);
+            }
+        }
+
+        rulesPanelOpen = !rulesPanelOpen;
+    }
+
 }
+

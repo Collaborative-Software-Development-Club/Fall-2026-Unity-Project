@@ -954,6 +954,13 @@ MonoBehaviour:
   itemPrefab: {fileID: 8173253397012982151, guid: 3dbfb092fe4492e4485327167ae520ed, type: 3}
   size: {x: 15, y: 15}
   _cellOffset: {x: 1.7, y: 0.35}
+  ongoingMaterials:
+  - {fileID: 11400000, guid: 73932c9183846c345b9d77fec2012e96, type: 2}
+  - {fileID: 11400000, guid: 4d078765016d8764989e94cefba96660, type: 2}
+  - {fileID: 11400000, guid: c3924e684dbd0de4da4d3c63c32a0737, type: 2}
+  spawnInterval: 5
+  materialsPerTick: 1
+  maxItemsOnBelt: 40
   itemsToGenerate:
   - ItemData: {fileID: 11400000, guid: 73932c9183846c345b9d77fec2012e96, type: 2}
     Quantity: 8

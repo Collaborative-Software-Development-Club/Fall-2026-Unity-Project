@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -25,6 +26,22 @@ public class ConveyorGenerator : MonoBehaviour
     private List<ConveyorRenderer> _conveyorRenderers = new();
     public List<ItemDataQuantity> itemsToGenerate = new();
 
+    [Header("Ongoing Supply")]
+    [Tooltip("Basic materials fed onto the belt over time so the factory never runs dry. " +
+             "Each entry is dropped every spawnInterval seconds (one random pick per tick).")]
+    [SerializeField] private List<ItemData> ongoingMaterials = new();
+
+    [Tooltip("Seconds between each trickle of ongoing material. 0 or less turns the trickle off.")]
+    [SerializeField] private float spawnInterval = 5f;
+
+    [Tooltip("How many materials to drop each interval (each is a random pick from the list).")]
+    [Min(1)] [SerializeField] private int materialsPerTick = 1;
+
+    [Tooltip("Stop trickling once this many belt tiles are already occupied, so the belt " +
+             "doesn't overflow. Set to 0 to never cap.")]
+    [SerializeField] private int maxItemsOnBelt = 0;
+
+
     [Header("Conveyor Sprites")]
     [SerializeField] private Sprite conveyorVerticalSprite;
     [SerializeField] private Sprite conveyorHorizontalSprite;
@@ -37,6 +54,44 @@ public class ConveyorGenerator : MonoBehaviour
     {
         GenerateConveyors();
         GenerateItems();
+
+        if (spawnInterval > 0f && ongoingMaterials.Count > 0)
+            StartCoroutine(TrickleMaterials());
+    }
+
+    // Feeds basic materials onto the belt over time so the factory keeps running
+    // instead of grinding to a halt once the starting items are used up.
+    private IEnumerator TrickleMaterials()
+    {
+        WaitForSeconds wait = new WaitForSeconds(spawnInterval);
+
+        while (true)
+        {
+            yield return wait;
+
+            if (maxItemsOnBelt > 0 && CountOccupiedBeltTiles() >= maxItemsOnBelt)
+                continue;
+
+            for (int i = 0; i < materialsPerTick; i++)
+            {
+                ItemData material = ongoingMaterials[Random.Range(0, ongoingMaterials.Count)];
+                if (!SpawnItemOnBelt(material))
+                    break; // belt is full right now; try again next interval
+            }
+        }
+    }
+
+    // Counts how many conveyor tiles currently hold a logical item, used to cap the trickle.
+    private int CountOccupiedBeltTiles()
+    {
+        int count = 0;
+        foreach (ConveyorRenderer cr in _conveyorRenderers)
+        {
+            Conveyor conveyor = cr.GetConveyor();
+            if (conveyor != null && !conveyor.HasSpace())
+                count++;
+        }
+        return count;
     }
 
     private void GenerateConveyors()
