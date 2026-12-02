@@ -161,15 +161,60 @@ public class MultiItemProcessor : ItemProcessor
         _matchedRecipe = null;
         foreach (Recipe recipe in _recipesBySpecificity)
         {
-            if (IsSatisfied(_recipeInputs[recipe]))
-            {
-                _matchedRecipe = recipe;
-                break;
-            }
+            if (!IsSatisfied(_recipeInputs[recipe])) continue;
+
+            // Don't fire this recipe yet if a bigger recipe is already partly assembled
+            // and firing this one would eat an ingredient that bigger recipe still needs.
+            // Example: the Hammer holds a Carbon Chunk toward "Carbon + Ceramic -> Crucible
+            // Box"; without this guard the single-input "Carbon -> Coal" recipe fires first
+            // every tick and the box ingredients can never meet. The buffer has to already
+            // hold part of the bigger recipe, so a machine never stalls waiting on an
+            // ingredient that isn't on its way.
+            if (IsBlockedByLargerRecipeInProgress(recipe)) continue;
+
+            _matchedRecipe = recipe;
+            break;
         }
 
         _dirty = false;
         return _matchedRecipe;
+    }
+
+    // True if some larger recipe (more ingredients) is partially assembled in the buffer
+    // and the candidate recipe would consume one of that larger recipe's ingredients.
+    // "Partially assembled" means the buffer already holds at least one of the larger
+    // recipe's ingredients but not all of them, so it's actively being built toward.
+    private bool IsBlockedByLargerRecipeInProgress(Recipe candidate)
+    {
+        Dictionary<ItemData, int> candidateInputs = _recipeInputs[candidate];
+        int candidateSize = candidateInputs.Values.Sum();
+
+        foreach (Recipe larger in _recipesBySpecificity)
+        {
+            if (ReferenceEquals(larger, candidate)) continue;
+
+            Dictionary<ItemData, int> largerInputs = _recipeInputs[larger];
+            if (largerInputs.Values.Sum() <= candidateSize) continue; // not actually larger
+
+            bool partiallyAssembled = false;
+            bool fullySatisfied = true;
+            bool sharesIngredientWithCandidate = false;
+
+            foreach (KeyValuePair<ItemData, int> req in largerInputs)
+            {
+                _buffer.TryGetValue(req.Key, out int have);
+                if (have > 0) partiallyAssembled = true;
+                if (have < req.Value) fullySatisfied = false;
+                if (candidateInputs.ContainsKey(req.Key)) sharesIngredientWithCandidate = true;
+            }
+
+            // Only hold back for a bigger recipe that's genuinely in progress (has some
+            // of its ingredients, not yet all) and that this candidate would rob.
+            if (partiallyAssembled && !fullySatisfied && sharesIngredientWithCandidate)
+                return true;
+        }
+
+        return false;
     }
 
     private bool IsSatisfied(Dictionary<ItemData, int> requirements)

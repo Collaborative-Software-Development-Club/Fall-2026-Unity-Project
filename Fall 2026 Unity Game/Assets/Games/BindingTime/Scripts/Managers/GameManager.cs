@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace BindingTime
 {
@@ -41,7 +42,12 @@ namespace BindingTime
             yield return new WaitForSeconds(pauseAfterReplay);
 
             if (LevelManager.Instance.HasNextLevel) LevelManager.Instance.NextLevel();
-            else Debug.Log("All levels complete!");
+            else
+            {
+                Debug.Log("All levels complete!");
+                GameDatabase.BeatGame();
+                SceneManager.LoadScene("MetaScene");
+            }
         }
     }
 }
