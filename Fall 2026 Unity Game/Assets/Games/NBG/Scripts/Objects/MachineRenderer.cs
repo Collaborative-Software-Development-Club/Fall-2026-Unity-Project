@@ -206,8 +206,6 @@ public class MachineRenderer : PlaceableObj
         bool accepted = _machine.AddItemToInput(itemRenderer.Item);
         if (!accepted) return;
 
-        Debug.Log($"[TAKE] {_machine.GetName()} took in {itemRenderer.Item.GetDisplayName()}");
-
         itemRenderer.DetachFromBelt();
         Destroy(itemRenderer.gameObject);
     }

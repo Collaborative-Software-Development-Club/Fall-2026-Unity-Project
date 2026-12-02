@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProcessableData
   text: Iron Screw
   value: 0
-  icon: {fileID: 0}
+  icon: {fileID: -3968998358562124026, guid: 600845cfab3931141a7fb3404469f8f7, type: 3}
   type: 2
   rarity: 1
   isConsumable: 0
