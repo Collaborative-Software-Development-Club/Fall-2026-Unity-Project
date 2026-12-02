@@ -23,7 +23,6 @@ public class SmoothColor : MonoBehaviour
         while (currTime < 1)
         {
             sprite.color = Color.Lerp(originalColor, color, currTime);
-            Debug.Log(sprite.color);
             currTime += Time.deltaTime / time;
             yield return new WaitForEndOfFrame();
         }

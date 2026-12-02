@@ -31,12 +31,14 @@ public class GameNode : MonoBehaviour
     {
         if (sceneToLoad == null)
             return;
-        sfx.PlayAudioClip("enter");
+        
         StartCoroutine(LoadSceneSequence(player));
     }
 
     IEnumerator LoadSceneSequence(GameObject player)
     {
+        GameDatabase.EnteredGame = true;
+        sfx.PlayAudioClip("enter");
         player.GetComponent<PlayerInput>().enabled = false;
         fade.GetComponent<SmoothColor>().SetBaseColor(new Color(color.r, color.g, color.b, 0), 0f);
         fade.GetComponent<SmoothColor>().ChangeAlpha(255,fadeOutTime);
