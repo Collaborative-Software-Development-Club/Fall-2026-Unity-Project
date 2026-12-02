@@ -1,20 +1,32 @@
+using System;
 using UnityEngine;
 using TMPro;
 using System.Collections.Generic;
 
 // TODO: Put this into a UI Manager eventually
-public class TextController : MonoBehaviour
+public class TextController : MonoBehaviour, ILeftClickable
 {
     public static TextController Instance { get; private set; }
+    public Action OnScreenClick;
     
     public TextMeshPro worldText;
+
+    public enum Priorities
+    {
+        None = 0,
+        Goal = 1,
+        Recipe = 2,
+        Tutorial = 3,
+        Hover = 4,
+        MachineInteraction = 5,
+    }
 
     private class priorityElement<T>
     {
         private T element;
-        private int priority;
+        private Priorities priority;
 
-        public priorityElement(T element, int priority)
+        public priorityElement(T element, Priorities priority)
         {
             this.element = element;
             this.priority = priority;
@@ -22,7 +34,7 @@ public class TextController : MonoBehaviour
 
         public T Element { get { return element; } }
 
-        public int Priority { get { return priority; } }
+        public Priorities Priority { get { return priority; } }
     }
 
     private List<priorityElement<string>> priorityTextQueue = new List<priorityElement<string>>();
@@ -49,7 +61,7 @@ public class TextController : MonoBehaviour
      * 2 = machine interaction messages
      * 3 = tutorial messages.
      */
-    public void QueueNewText(string newText, int priority = 0)
+    public void QueueNewText(string newText, Priorities priority = 0)
     {
                priorityTextQueue.Add(new priorityElement<string>(newText, priority));
         priorityTextQueue.Sort((a, b) => b.Priority.CompareTo(a.Priority)); // Sort by priority descending
@@ -59,7 +71,7 @@ public class TextController : MonoBehaviour
      * Use this to remove text from the queue based on its priority.
      * If the removed text was the highest priority, the next highest priority text will be displayed.
      */
-    public void removePriorityFromQueue(int priority)
+    public void removePriorityFromQueue(Priorities priority)
     {
         priorityTextQueue.RemoveAll(item => item.Priority == priority);
         if (priorityTextQueue.Count > 0)
@@ -113,5 +125,10 @@ public class TextController : MonoBehaviour
     public string GetText()
     {
         return worldText.text;
+    }
+
+    public void OnLeftClick()
+    {
+        OnScreenClick?.Invoke();
     }
 }

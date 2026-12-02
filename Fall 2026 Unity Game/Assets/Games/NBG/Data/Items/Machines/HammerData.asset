@@ -27,7 +27,6 @@ MonoBehaviour:
   recipes:
   - {fileID: 11400000, guid: 5f3fbd44a4042f2479da3e9707f0a72d, type: 2}
   - {fileID: 11400000, guid: 5ed1314830ab66c46831f940c4f1139a, type: 2}
-  - {fileID: 11400000, guid: f9dfc1995b791c6498cef64d6e857321, type: 2}
   - {fileID: 11400000, guid: 2a321ee647b233e4a82094b6a212aa33, type: 2}
   - {fileID: 11400000, guid: fc9aa3554f8f7024196675a31c6e85f5, type: 2}
   - {fileID: 11400000, guid: 53ff4059beab68b48a8f7f08c540543a, type: 2}
@@ -47,4 +46,3 @@ MonoBehaviour:
   - {fileID: 11400000, guid: de9bd2d797c437b4dbcfe29d3aa78268, type: 2}
   - {fileID: 11400000, guid: d9bc4310ba240f5459ed57ddf58214df, type: 2}
   - {fileID: 11400000, guid: 0676096a3eac0d6409e8dec4e4f21c0a, type: 2}
-  - {fileID: 11400000, guid: 074338a5332238241a98a139393e2a99, type: 2}

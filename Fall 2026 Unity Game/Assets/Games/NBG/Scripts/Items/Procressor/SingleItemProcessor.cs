@@ -92,4 +92,9 @@ public class SingleItemProcessor : ItemProcessor
     {
         return _held == null;
     }
+
+    public override bool UsesItem(ItemData itemData)
+    {
+        return itemData != null && _outputByInput.ContainsKey(itemData);
+    }
 }

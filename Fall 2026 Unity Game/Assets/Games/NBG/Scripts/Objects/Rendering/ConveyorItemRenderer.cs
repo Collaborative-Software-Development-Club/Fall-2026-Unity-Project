@@ -1,4 +1,5 @@
 using System;
+using DG.Tweening;
 using UnityEngine;
 
 public class ConveyorItemRenderer : MonoBehaviour, IHoverable
@@ -71,6 +72,11 @@ public class ConveyorItemRenderer : MonoBehaviour, IHoverable
 
     private void OnDestroy()
     {
+        // Stop any tweens (e.g. HoverScale) still animating this Transform. Placement
+        // destroys items mid-hover, and a surviving tween would keep writing to the
+        // destroyed Transform, tripping DOTween's safe-mode warnings.
+        transform.DOKill();
+
         if (_parentRenderer is null) return;
         _parentRenderer.RemoveItem(this);
     }
@@ -78,7 +84,7 @@ public class ConveyorItemRenderer : MonoBehaviour, IHoverable
     // TODO: Make these not part of ConveyorItemRenderer
     public void OnHoverEnter()
     {
-       TextController.Instance.QueueNewText(HoverMessage, 1); 
+       TextController.Instance.QueueNewText(HoverMessage, TextController.Priorities.Hover); 
     }
 
     public void OnHoverExit()

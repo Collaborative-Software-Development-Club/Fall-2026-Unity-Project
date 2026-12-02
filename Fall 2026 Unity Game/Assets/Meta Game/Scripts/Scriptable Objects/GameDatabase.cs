@@ -4,10 +4,10 @@ using UnityEngine;
 public class GameDatabase : ScriptableObject
 {
     public GameEntry[] games;
-    public static int GamesBeat { get; private set; } = 0;
-    public static bool EnteredGame { get; set; } = false;
+    public static int GamesBeat { get; private set; } = 2;
+    public static bool EnteredGame { get; set; } = true; 
 
-    public void BeatGame()
+    public static void BeatGame()
     {
         GamesBeat++;
     }
@@ -16,7 +16,7 @@ public class GameDatabase : ScriptableObject
     /// For debug use only
     /// </summary>
     /// <param name="newVal"></param>
-    public void SetBeaten(int newVal)
+    public static void SetBeaten(int newVal)
     {
         GamesBeat = newVal;
     }

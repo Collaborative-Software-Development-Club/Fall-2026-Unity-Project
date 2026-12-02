@@ -109,9 +109,13 @@ public class MachineRenderer : PlaceableObj
     {
         if (added == null || added.IsEmpty() || added.Item == null) return;
 
-        // TODO: Need to spawn box renderers if it's a box renderer
-        ConveyorItemRenderer itemRenderer =  SpawnOutputRenderer();
+        ConveyorItemRenderer itemRenderer = SpawnOutputRenderer();
         if (itemRenderer == null) return;
+
+        // If the machine produced a box that opens into a machine, give it the same
+        // right-click-to-place wiring the ConveyorGenerator gives spawned boxes.
+        // Without this, crafted machine casings have no interaction and can't be placed.
+        itemRenderer = WireUpIfMachineBox(itemRenderer, added.Item);
 
         _exitingItems.Add(itemRenderer);
         itemRenderer.DetachFromBelt();
@@ -124,6 +128,23 @@ public class MachineRenderer : PlaceableObj
             spriteRenderer.enabled = true;
 
         _touchedItems.Add(itemRenderer);
+    }
+
+    // Replaces a plain item renderer with an UnboxableConveyorItem when the item is a
+    // box that unboxes into a machine, so right-clicking the crafted casing places it.
+    // Returns the renderer to use (the new unboxable one, or the original if no change).
+    private ConveyorItemRenderer WireUpIfMachineBox(ConveyorItemRenderer itemRenderer, Item item)
+    {
+        if (item.GetData() is not BoxData { openItem: MachineData machineData })
+            return itemRenderer;
+
+        GameObject obj = itemRenderer.gameObject;
+        UnboxableConveyorItem unboxable = obj.AddComponent<UnboxableConveyorItem>();
+        unboxable.OnRightClickEvent += () => MachinePlace.Place(machineData, unboxable);
+        unboxable.SetSpriteRenderer(itemRenderer.GetSpriteRenderer);
+
+        Destroy(itemRenderer);
+        return unboxable;
     }
     private ConveyorItemRenderer SpawnOutputRenderer()
     {
@@ -150,16 +171,36 @@ public class MachineRenderer : PlaceableObj
     private void OnTriggerStay2D(Collider2D other)
     {
         if (!other.TryGetComponent(out ConveyorItemRenderer itemRenderer)) return;
-        if (!_touchedItems.Contains(itemRenderer) || !itemRenderer.gameObject.activeInHierarchy) return;
-        itemRenderer.Move(GetDirection());
+        if (!itemRenderer.gameObject.activeInHierarchy) return;
+
+        // Move items this machine took in, and also items it's letting pass through
+        // (not in _touchedItems and not something it accepts), so pass-through items
+        // don't stall on the machine tile, which has no belt mover of its own.
+        bool taken = _touchedItems.Contains(itemRenderer);
+        bool passingThrough = !taken && !_machine.CanAccept(itemRenderer.Item);
+
+        if (taken || passingThrough)
+            itemRenderer.Move(GetDirection());
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.TryGetComponent(out ConveyorItemRenderer itemRenderer) || _exitingItems.Contains(itemRenderer) || _touchedItems.Contains(itemRenderer) || !_machine.HasSpace()) return;
-        
-        _touchedItems.Add(itemRenderer);
-        itemRenderer.gameObject.SetActive(false);
+
+        // Only take in items this machine actually uses. Anything else is left
+        // visible and untouched so it rides across and back onto the belt instead
+        // of being hidden ("eaten") by a machine with no recipe for it.
+        if (!_machine.CanAccept(itemRenderer.Item)) return;
+
+        // Feed the item into the machine's logical inventory. Only consume the visual
+        // item if the machine actually accepted it; otherwise leave it on the belt so
+        // it can't silently vanish. The machine raising OnOutputAdded (via EmptyOutput)
+        // is what spawns the finished item back onto the belt.
+        bool accepted = _machine.AddItemToInput(itemRenderer.Item);
+        if (!accepted) return;
+
+        itemRenderer.DetachFromBelt();
+        Destroy(itemRenderer.gameObject);
     }
     
     private void OnTriggerExit2D(Collider2D other)

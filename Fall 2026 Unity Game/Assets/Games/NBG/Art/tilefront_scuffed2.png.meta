@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b21e910e05e04554caea6f61b1e35f1e
+guid: 3d29cb7e0359a0f47965432bc680da7f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8758169517788952269
-    second: RulezButton_0
+      213: 5981592729663939086
+    second: tilefront_scuffed2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: RulezButton_0
+      name: tilefront_scuffed2_0
       rect:
         serializedVersion: 2
-        x: 9
-        y: 19
-        width: 487
-        height: 477
+        x: 0
+        y: 0
+        width: 589
+        height: 326
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3390981f93bb47680800000000000000
-      internalID: -8758169517788952269
+      spriteID: e02ada255e2e20350800000000000000
+      internalID: 5981592729663939086
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      RulezButton_0: -8758169517788952269
+      tilefront_scuffed2_0: 5981592729663939086
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 2dd2849ecd4d46d4b93fff0f72b33896
+guid: 420ddcc515811f244b796af1f102410c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7151487848368215384
-    second: Notification_0
+      213: -6530858392562348478
+    second: tilefront_scuffed1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Notification_0
+      name: tilefront_scuffed1_0
       rect:
         serializedVersion: 2
-        x: 34
-        y: 24
-        width: 417
-        height: 467
+        x: 0
+        y: 0
+        width: 589
+        height: 326
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8aa6d7e21bfc0cc90800000000000000
-      internalID: -7151487848368215384
+      spriteID: 24e41f8d4eabd55a0800000000000000
+      internalID: -6530858392562348478
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Notification_0: -7151487848368215384
+      tilefront_scuffed1_0: -6530858392562348478
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

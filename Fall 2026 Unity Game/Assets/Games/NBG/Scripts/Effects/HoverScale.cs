@@ -27,4 +27,13 @@ public class HoverScale : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     {
         transform.DOScale(1f, scaleDuration);
     }
+
+    // Kill any tweens still running on this transform before it is destroyed.
+    // Placing a machine destroys the box/item mid-hover, and a live DOScale/
+    // DOPunchScale tween would otherwise keep writing to the destroyed Transform,
+    // which is what DOTween's safe mode reports as "Target or field is missing/null".
+    private void OnDestroy()
+    {
+        transform.DOKill();
+    }
 }

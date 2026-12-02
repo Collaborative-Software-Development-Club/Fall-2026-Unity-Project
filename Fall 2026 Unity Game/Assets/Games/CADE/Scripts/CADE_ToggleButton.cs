@@ -20,20 +20,35 @@ public class CADE_ToggleButton : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if(isPauseScreen && Input.GetKeyDown(KeyCode.Escape)) OnAndOff();
+    }
+
+    private void OnDestroy()
+    {
+        if (isPauseScreen)
+        {
+            Time.timeScale = 1f;
+        }
     }
 
     public void OnAndOff() {
         if (!isPauseScreen) audioSource.PlayOneShot(audioClip);
         if (!object1.activeInHierarchy)
         {
-            if (isPauseScreen) audioSource.PlayOneShot(pause);
+            if (isPauseScreen) { 
+                audioSource.PlayOneShot(pause);
+                Time.timeScale = 0f;
+            }
             bgmAudioSource.volume = 0.03f;
             object1.SetActive(true);
         }
         else
         {
-            if (isPauseScreen) audioSource.PlayOneShot(resume);
+            if (isPauseScreen)
+            {
+                audioSource.PlayOneShot(resume);
+                Time.timeScale = 1f;
+            }
             bgmAudioSource.volume = 0.3f;
             object1.SetActive(false);
         }

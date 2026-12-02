@@ -55,7 +55,7 @@ public class Goals : TaskList
     private void UpdateGoalText()
     {
         currentText = "Current Goal:\n" + goalList[GetCurrentTaskIndex()].getName();
-        TextController.Instance.QueueNewText(currentText, -1);
+        TextController.Instance.QueueNewText(currentText, TextController.Priorities.Goal);
     }
     
 }
