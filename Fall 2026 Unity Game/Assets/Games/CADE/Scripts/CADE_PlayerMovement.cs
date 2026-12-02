@@ -155,16 +155,17 @@ public class CADE_PlayerMovement : MonoBehaviour
         if (pressingOnWall && isTouchingWallLeft)
         {
             animator.SetBool("pressingWall", true);
-            isFacingLeft = false;
+            sprite.flipX = false;
         }
         else if (pressingOnWall && isTouchingWallRight)
         {
             animator.SetBool("pressingWall", true);
-            isFacingLeft = true;
+            sprite.flipX = true;
         }
         else
         {
             animator.SetBool("pressingWall", false);
+            sprite.flipX = isFacingLeft;
         }
 
         isWallSliding = !isGrounded() && pressingOnWall && rb.linearVelocityY < 0f;
@@ -290,6 +291,7 @@ public class CADE_PlayerMovement : MonoBehaviour
         {
             if (context.performed && Time.time >= nextDashTime)
             {
+                animator.SetBool("isDashing", true);
                 nextDashTime = Time.time + dashCooldown;
                 if (itemManager.dashFlag)
                     StartCoroutine(PerformDash(horizontalMovement));
@@ -304,7 +306,7 @@ public class CADE_PlayerMovement : MonoBehaviour
         rb.gravityScale = 0f;
         rb.linearVelocity = Vector2.zero;
 
-        if (dir > 0 && itemManager.dashFlag) {
+        if (!isFacingLeft && itemManager.dashFlag) {
             rb.AddForce(transform.right * dashForce, ForceMode2D.Impulse);
         } else {
             if (itemManager.dashFlag)
@@ -316,7 +318,9 @@ public class CADE_PlayerMovement : MonoBehaviour
         }
         
         yield return new WaitForSeconds(0.1f);
-        
+
+        animator.SetBool("isDashing", false);
+
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, -baseGravity * fallSpeedMultipler);
         Gravity();
         isDashing = false;
