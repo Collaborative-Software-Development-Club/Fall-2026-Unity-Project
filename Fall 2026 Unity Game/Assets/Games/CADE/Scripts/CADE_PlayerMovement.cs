@@ -30,10 +30,10 @@ public class CADE_PlayerMovement : MonoBehaviour
     private int wallJumpsMax = 5;
     private float jumpBufferCounter = 0f;
 
-    [Header("Dashing")] 
-    [SerializeField] 
+    [Header("Dashing")]
+    [SerializeField]
     private float dashForce = 100;
-    [SerializeField] 
+    [SerializeField]
     private float dashCooldown = 0.5f;
 
     [Header("Ground Check")]
@@ -121,7 +121,7 @@ public class CADE_PlayerMovement : MonoBehaviour
         } else {
             coyoteTimeCounter -= Time.deltaTime;
         }
-        
+
         if (jumpBufferCounter > 0f) {
             jumpBufferCounter -= Time.deltaTime;
         }
@@ -129,7 +129,7 @@ public class CADE_PlayerMovement : MonoBehaviour
         if (jumpBufferCounter > 0f && isGrounded() && !itemManager.inv_DoubleJumpFlag) {
             PerformJump();
             jumpBufferCounter = 0f;
-        } 
+        }
 
         isTouchingWallLeft = checkWall(Vector2.left);
         isTouchingWallRight = checkWall(Vector2.right);
@@ -164,7 +164,7 @@ public class CADE_PlayerMovement : MonoBehaviour
 
         animator.SetBool("inAir", !isGrounded());
 
-        if (wallJumpLockCounter > 0f) { 
+        if (wallJumpLockCounter > 0f) {
             wallJumpLockCounter -= Time.deltaTime;
         }
 
@@ -212,7 +212,7 @@ public class CADE_PlayerMovement : MonoBehaviour
             {
                 animator.SetBool("isRunning", true);
             }
-            
+
         }
         else if (context.canceled)
         {
@@ -257,11 +257,11 @@ public class CADE_PlayerMovement : MonoBehaviour
     public void PerformJump() {
         if (coyoteTimeCounter <= 0f && extraJumpsRemaining <= 0 && !isWallSliding) return;
         if (itemManager.doubleJumpFlag)
-        { 
+        {
             CADE_Jump.Double_Jump(rb, jumpHeight, ref coyoteTimeCounter, ref jumpReleased, ref extraJumpsRemaining);
         }
         else if (itemManager.wallJumpFlag)
-        { 
+        {
             CADE_Jump.Wall_Jump(rb, jumpHeight, ref coyoteTimeCounter, ref jumpReleased,
                 ref extraJumpsRemaining, ref wallJumpsRemaining, wallJumpsMax, ref extraJumps, ref wallJumpLockCounter, ref wallJumpLockTime,
                 wallJumpForceX, wallJumpForceY, isWallSliding, isTouchingWallLeft, isTouchingWallRight, OnLose, LimitedWallJumpRuleDiscovery);
@@ -302,7 +302,7 @@ public class CADE_PlayerMovement : MonoBehaviour
                 rb.AddForce(-transform.up * dashForce, ForceMode2D.Impulse);
             }
         }
-        
+
         yield return new WaitForSeconds(0.1f);
 
         animator.SetBool("isDashing", false);
@@ -377,6 +377,20 @@ public class CADE_PlayerMovement : MonoBehaviour
         }
         if (other.gameObject.CompareTag("NormalTile"))
             isTouchingNorm = false;
+    }
+    public void SmartyPants()
+    {
+        StartCoroutine(RuleAnimation());
+    }
+
+    IEnumerator RuleAnimation()
+    {
+        //buffer in case player died or someth
+        yield return new WaitForSeconds(1.5f);
+
+        animator.SetBool("rememberedRule", true);
+        yield return new WaitForSeconds(1);
+        animator.SetBool("rememberedRule", false);
     }
 
     public void MoonGravity()

@@ -2273,6 +2273,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d856515babc16c41b9baa626d609793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CADE_UIManager
+  discoveredRule:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 439739213925920962, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
+        m_TargetAssemblyTypeName: CADE_PlayerMovement, Assembly-CSharp
+        m_MethodName: SmartyPants
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   rulesText: {fileID: 2050271683503739824}
   rulesPanel: {fileID: 2715976165269750514}
   notificationIcon: {fileID: 4440768761047670487}

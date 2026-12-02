@@ -9110,6 +9110,14 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 4941541768937122387, guid: 724c43bdda2fed9439fa93bed90be88e, type: 3}
+      propertyPath: discoveredRule.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 669603986}
+    - target: {fileID: 4941541768937122387, guid: 724c43bdda2fed9439fa93bed90be88e, type: 3}
+      propertyPath: discoveredRule.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SmartyPants
+      objectReference: {fileID: 0}
     - target: {fileID: 7622402008088198605, guid: 724c43bdda2fed9439fa93bed90be88e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 572.1509
