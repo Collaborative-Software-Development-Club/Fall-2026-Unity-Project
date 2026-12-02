@@ -20,6 +20,8 @@ public class MetaPlayerMovement : MonoBehaviour
 
     public UnityEvent<GameObject> Selected;
 
+    public UnityEvent Looped;
+
     private void Awake()
     {
         speed = speed + GameDatabase.GamesBeat * speedIncrease;
@@ -59,6 +61,11 @@ public class MetaPlayerMovement : MonoBehaviour
     
     private void LoopInBounds()
     {
+        if (GameDatabase.GamesBeat == 2 && rb.linearVelocity.magnitude >= speed - 10)
+        {
+            Looped.Invoke();
+        }
+
         float wrappedX = rb.transform.position.x;
         float wrappedY = rb.transform.position.y;
 
@@ -75,6 +82,8 @@ public class MetaPlayerMovement : MonoBehaviour
             float inverseVolScale = (speed * moveSoundMufflerFactor) / rb.linearVelocity.magnitude; //Float which would set volume of audio source back to 1. Chopped solution
             sfx.PlayAudioClip("loop", inverseVolScale * 0.05f);
         }
+
+
     }
 
     public void Select(InputAction.CallbackContext context)
