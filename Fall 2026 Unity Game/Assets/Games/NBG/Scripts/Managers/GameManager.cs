@@ -15,7 +15,6 @@ public class GameManager : MonoBehaviour
         }
 
         _instance = this;
-        DontDestroyOnLoad(gameObject); 
         
         if (conveyorManager is null)
             conveyorManager = GetComponent<ConveyorManager>();
