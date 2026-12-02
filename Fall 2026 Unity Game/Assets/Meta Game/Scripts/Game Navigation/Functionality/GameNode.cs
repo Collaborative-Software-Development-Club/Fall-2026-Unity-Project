@@ -75,7 +75,7 @@ public class GameNode : MonoBehaviour
         {
             collision.GetComponent<MetaPlayerMovement>().Selected.RemoveAllListeners();
             collision.GetComponent<SmoothColor>().Restore(1f);
-            sfx.PlayAudioClip("leave");
+            sfx.PlayAudioClip("unhover");
         }
     }
 

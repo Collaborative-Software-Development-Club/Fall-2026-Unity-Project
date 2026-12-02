@@ -753,7 +753,7 @@ MonoBehaviour:
   audioNames:
   - appear
   - hover
-  - leave
+  - unhover
   - enter
   audioClips:
   - {fileID: 8300000, guid: 709739864427f25489e9eb60d801e5a5, type: 3}

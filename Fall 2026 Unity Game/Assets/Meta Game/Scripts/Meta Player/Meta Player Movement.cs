@@ -8,14 +8,14 @@ using UnityEngine.InputSystem;
 public class MetaPlayerMovement : MonoBehaviour
 {
     [SerializeField] private float speed = 20f;
+    [SerializeField] private float speedIncrease = 27f;
     [SerializeField] private GameDatabase gameDatabase;
+    [SerializeField][Tooltip("Choose a value of 1 to provide no muffling")] private float moveSoundMufflerFactor = 1f;
     
     private Vector2 movement;
     private Rigidbody2D rb;
     private SFXPlayer sfx;
     private AudioSource moveSfx;
-
-
 
     private (float halfWidth, float halfHeight) worldDimensions;
 
@@ -23,7 +23,7 @@ public class MetaPlayerMovement : MonoBehaviour
 
     private void Awake()
     {
-        speed = speed + GameDatabase.GamesBeat * 27;
+        speed = speed + GameDatabase.GamesBeat * speedIncrease;
         rb = GetComponent<Rigidbody2D>();
         sfx = GetComponent<SFXPlayer>();
         moveSfx = GetComponent<AudioSource>();
@@ -44,7 +44,7 @@ public class MetaPlayerMovement : MonoBehaviour
 
     private void ControlMoveAudio()
     {
-        moveSfx.volume = rb.linearVelocity.magnitude / speed;
+        moveSfx.volume = rb.linearVelocity.magnitude / (speed * moveSoundMufflerFactor);
     }
     public void Move(InputAction.CallbackContext context)
     {
@@ -73,7 +73,8 @@ public class MetaPlayerMovement : MonoBehaviour
         if(!wrappedPosition.Equals(rb.transform.position))
         {
             rb.transform.position = wrappedPosition;
-            sfx.PlayAudioClip("loop", 0.05f);
+            float inverseVolScale = (speed * moveSoundMufflerFactor) / rb.linearVelocity.magnitude; //Float which would set volume of audio source back to 1. Chopped solution
+            sfx.PlayAudioClip("loop", inverseVolScale * 0.05f);
         }
     }
 
