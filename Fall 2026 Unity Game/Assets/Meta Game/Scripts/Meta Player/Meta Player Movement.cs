@@ -9,7 +9,6 @@ public class MetaPlayerMovement : MonoBehaviour
 {
     [SerializeField] private float speed = 20f;
     [SerializeField] private float speedIncrease = 27f;
-    [SerializeField] private GameDatabase gameDatabase;
     [SerializeField][Tooltip("Choose a value of 1 to provide no muffling")] private float moveSoundMufflerFactor = 1f;
     
     private Vector2 movement;
