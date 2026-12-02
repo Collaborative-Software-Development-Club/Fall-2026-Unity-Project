@@ -90,6 +90,7 @@ GameObject:
   - component: {fileID: 7526117787290802529}
   - component: {fileID: 1676466349125837423}
   - component: {fileID: 2430419871425125496}
+  - component: {fileID: 7174638294439383141}
   m_Layer: 5
   m_Name: Death Counter
   m_TagString: Untagged
@@ -228,8 +229,105 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77a4e5dfe6f62ce42b59b61a9656a76c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CADE_DeathCounter
-  audioSource: {fileID: 8841967974460745500}
+  audioSource: {fileID: 7174638294439383141}
   sfxClip: {fileID: 8300000, guid: 4865379d0f1f8f6439e14af226673631, type: 3}
+--- !u!82 &7174638294439383141
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 499814110476153987}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 0.507
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &662710572831733832
 GameObject:
   m_ObjectHideFlags: 0
@@ -454,7 +552,6 @@ GameObject:
   - component: {fileID: 6048592270216006009}
   - component: {fileID: 2253969806963709306}
   - component: {fileID: 4249073850099389889}
-  - component: {fileID: 8841967974460745500}
   - component: {fileID: 868271361976662899}
   m_Layer: 0
   m_Name: UI
@@ -476,6 +573,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 8647742914063515867}
   - {fileID: 6641451866461932514}
   - {fileID: 45518267035797015}
   m_Father: {fileID: 0}
@@ -493,6 +591,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CADE_ToggleButton
   object1: {fileID: 2715976165269750514}
+  audioClip: {fileID: 8300000, guid: f10137f8f1f5d25d7bbf06cece32c73a, type: 3}
+  pause: {fileID: 0}
+  resume: {fileID: 0}
+  bgmAudioSource: {fileID: 2876232031494426485}
+  isPauseScreen: 0
 --- !u!114 &6048592270216006009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -506,6 +609,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CADE_ToggleButton
   object1: {fileID: 6387179844253431006}
+  audioClip: {fileID: 0}
+  pause: {fileID: 8300000, guid: 0d0cfd8e0c76a99a087600ea319a02d1, type: 3}
+  resume: {fileID: 8300000, guid: 59975eb2e7c4377328eef164ec8515bb, type: 3}
+  bgmAudioSource: {fileID: 2876232031494426485}
+  isPauseScreen: 1
 --- !u!114 &2253969806963709306
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -519,6 +627,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CADE_ToggleButton
   object1: {fileID: 274947064548778564}
+  audioClip: {fileID: 8300000, guid: f10137f8f1f5d25d7bbf06cece32c73a, type: 3}
+  pause: {fileID: 0}
+  resume: {fileID: 0}
+  bgmAudioSource: {fileID: 2876232031494426485}
+  isPauseScreen: 0
 --- !u!114 &4249073850099389889
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -531,7 +644,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c8c6da06d1ce91c47987c51799ca66e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CADE_Button
---- !u!82 &8841967974460745500
+--- !u!82 &868271361976662899
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -542,11 +655,11 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 695256b545da9294ea85d5063f4cec74, type: 3}
-  m_PlayOnAwake: 1
-  m_Volume: 0.165
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
   m_Pitch: 1
-  Loop: 1
+  Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -628,22 +741,68 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!82 &868271361976662899
+--- !u!1 &2631945456401518114
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8647742914063515867}
+  - component: {fileID: 4998330383065272471}
+  - component: {fileID: 2876232031494426485}
+  m_Layer: 0
+  m_Name: BgMusic
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8647742914063515867
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2631945456401518114}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 16.79597, y: 2.1392, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7622402008088198605}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4998330383065272471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2631945456401518114}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc49a1cc9e99034529cb733cc4d0be94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CADE_BgMusicControl
+  start: {fileID: 8300000, guid: b3a4b611acc187e80afdfd571eac17cb, type: 3}
+--- !u!82 &2876232031494426485
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2399625510323886910}
+  m_GameObject: {fileID: 2631945456401518114}
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 695256b545da9294ea85d5063f4cec74, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
