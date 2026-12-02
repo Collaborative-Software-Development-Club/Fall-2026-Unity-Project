@@ -78,7 +78,7 @@ public class ConveyorItemRenderer : MonoBehaviour, IHoverable
     // TODO: Make these not part of ConveyorItemRenderer
     public void OnHoverEnter()
     {
-       TextController.Instance.QueueNewText(HoverMessage, 1); 
+       TextController.Instance.QueueNewText(HoverMessage, TextController.Priorities.Hover); 
     }
 
     public void OnHoverExit()

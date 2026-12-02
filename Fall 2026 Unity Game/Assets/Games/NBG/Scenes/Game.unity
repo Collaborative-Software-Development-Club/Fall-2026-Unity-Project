@@ -312,6 +312,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a88b9e48fac13d242a78a90a91f87d59, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tutorial
+  stageText:
+  - Get started by unpacking your hammer with right click!
+  - Hold left click for 5 seconds on the hammer to remove it!
+  - Items will passthrough machine and be transformed so be careful about your positioning.
+    (click to continue)
+  - When nothing is shown on the screen goals will show. (click to continue)
+  - Good luck and accomplish all the goals! (click to finish)
+  hammerData: {fileID: 11400000, guid: b1921097060b1e345b8f7e0c1e952b1f, type: 2}
 --- !u!114 &141277113
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1097,6 +1105,7 @@ GameObject:
   - component: {fileID: 1795929532}
   - component: {fileID: 1795929531}
   - component: {fileID: 1795929530}
+  - component: {fileID: 1795929533}
   m_Layer: 0
   m_Name: UIDisplay
   m_TagString: Untagged
@@ -1192,6 +1201,52 @@ Transform:
   - {fileID: 2139345384}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &1795929533
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1795929529}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 5, y: 2.7}
+    newSize: {x: 5, y: 2.7}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 5, y: 2.7}
+  m_EdgeRadius: 0
 --- !u!1 &1873045804
 GameObject:
   m_ObjectHideFlags: 0
