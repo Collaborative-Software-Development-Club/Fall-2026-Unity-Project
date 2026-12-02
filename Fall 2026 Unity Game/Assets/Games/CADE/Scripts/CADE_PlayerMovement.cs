@@ -80,6 +80,10 @@ public class CADE_PlayerMovement : MonoBehaviour
     [SerializeField]
     private Animator animator;
 
+    [Header("Audio")] 
+    private AudioSource auds;
+    [SerializeField] private AudioClip walking;
+
     private bool jumpReleased;
     private float horizontalMovement;
     private float finalSpeed;
@@ -108,6 +112,7 @@ public class CADE_PlayerMovement : MonoBehaviour
 
     private void Start()
     {
+        auds = GetComponent<AudioSource>();
         PlayerSpawnPosition = gameObject.transform.position;
 
         finalSpeed = moveSpeed;
@@ -206,8 +211,14 @@ public class CADE_PlayerMovement : MonoBehaviour
         horizontalMovement = context.ReadValue<Vector2>().x;
         verticalMovement = context.ReadValue<Vector2>().y;
 
-        if (context.performed)
-        {
+        if (context.performed) {
+            auds.generator = walking;
+            if (isGrounded()) {
+                auds.loop = true;
+                auds.Play();
+            } else {
+                auds.Stop();
+            }
             if (horizontalMovement != 0)
             {
                 animator.SetBool("isRunning", true);
@@ -216,6 +227,8 @@ public class CADE_PlayerMovement : MonoBehaviour
         }
         else if (context.canceled)
         {
+            auds.loop = false;
+            auds.Stop();
             animator.SetBool("isRunning", false);
         }
 
