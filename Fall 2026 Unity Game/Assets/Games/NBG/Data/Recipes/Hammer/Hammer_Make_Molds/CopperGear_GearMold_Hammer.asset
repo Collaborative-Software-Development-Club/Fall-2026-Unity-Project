@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: CopperGear_GearMold_Hammer
   m_EditorClassIdentifier: Assembly-CSharp::HeatedRecipe
   inputs:
-  - ItemData: {fileID: 11400000, guid: feff80e1bc8794245af687714843da84, type: 2}
+  - ItemData: {fileID: 11400000, guid: d333c204c13abef468659ce875e9e5e0, type: 2}
     Quantity: 1
   - ItemData: {fileID: 11400000, guid: bbaa65d2b9625324eb80d4beb74d8587, type: 2}
     Quantity: 1
   outputs:
   - ItemData: {fileID: 11400000, guid: 9a8674deb747b584ebe5a9791688deab, type: 2}
     Quantity: 1
-  - ItemData: {fileID: 11400000, guid: feff80e1bc8794245af687714843da84, type: 2}
+  - ItemData: {fileID: 11400000, guid: d333c204c13abef468659ce875e9e5e0, type: 2}
     Quantity: 1
   heatRequired: 80

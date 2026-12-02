@@ -14,14 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MachineData
   text: Mixer
   value: 0
-  icon: {fileID: 0}
+  icon: {fileID: -5369632386882766475, guid: 181bfc720fc3f704895af61a86af6a98, type: 3}
   type: 1
   rarity: 5
   isConsumable: 0
   isStackable: 0
   name: Mixer
   processType: 5
-  texture: {fileID: 0}
+  texture: {fileID: -5369632386882766475, guid: 181bfc720fc3f704895af61a86af6a98, type: 3}
   inputCount: 2
   outputCount: 1
   recipes:

@@ -42,6 +42,12 @@ public class ConveyorRenderer : PlaceableObj
         {
             var item = _items[i];
 
+            // Lock the item to this tile's travel axis every step. The belt moves
+            // along one axis, so the other axis should always sit on the tile's
+            // centerline. Without this the drift carried in from the previous
+            // (perpendicular) tile is never corrected, so items slide off at corners.
+            KeepOnBeltAxis(item);
+
             Vector3 potentialPosition = item.transform.position;
             potentialPosition.x -= Math.Sign(GetDirection().x) * _collider.size.x / (i + 1); 
             potentialPosition.y -= Math.Sign(GetDirection().y) * _collider.size.y / (i + 1); 
@@ -49,6 +55,23 @@ public class ConveyorRenderer : PlaceableObj
             if(!item.gameObject.transform.position.Equals(potentialPosition))
                 item.Move(GetDirection());
         }
+    }
+
+    // Snaps the item onto the centerline of the axis the belt is NOT moving along,
+    // leaving its travel-axis position untouched so forward motion is unaffected.
+    private void KeepOnBeltAxis(ConveyorItemRenderer item)
+    {
+        Vector2 dir = GetDirection();
+        Vector3 pos = item.transform.position;
+
+        if (dir.x != 0)       // moving horizontally -> lock Y to the tile centerline
+            pos.y = transform.position.y;
+        else if (dir.y != 0)  // moving vertically -> lock X to the tile centerline
+            pos.x = transform.position.x;
+        else
+            return;           // no direction set, leave the item alone
+
+        item.transform.position = pos;
     }
 
     private void OnTriggerStay2D(Collider2D other)

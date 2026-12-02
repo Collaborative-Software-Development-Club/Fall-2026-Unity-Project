@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: CopperScrew_ScrewMold_Hammer
   m_EditorClassIdentifier: Assembly-CSharp::HeatedRecipe
   inputs:
-  - ItemData: {fileID: 11400000, guid: c425965da0e93b445877f6e696a0410e, type: 2}
+  - ItemData: {fileID: 11400000, guid: feff80e1bc8794245af687714843da84, type: 2}
     Quantity: 1
   - ItemData: {fileID: 11400000, guid: bbaa65d2b9625324eb80d4beb74d8587, type: 2}
     Quantity: 1
   outputs:
   - ItemData: {fileID: 11400000, guid: 24f6b07dfb129614985e5acd3e56defb, type: 2}
     Quantity: 1
-  - ItemData: {fileID: 11400000, guid: c425965da0e93b445877f6e696a0410e, type: 2}
+  - ItemData: {fileID: 11400000, guid: feff80e1bc8794245af687714843da84, type: 2}
     Quantity: 1
   heatRequired: 30

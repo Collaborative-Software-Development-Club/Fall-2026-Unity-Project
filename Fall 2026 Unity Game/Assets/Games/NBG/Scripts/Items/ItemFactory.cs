@@ -25,8 +25,9 @@ public static class ItemFactory
                 if (machineData is HeatingMachineData heatingMachineData)
                     return new HeatingMachine(heatingMachineData);
 
-                Machine machine = new Machine(machineData);
-                return machine;
+                // Build the concrete machine for this process type so each
+                // machine is its real subclass, not a generic Machine.
+                return CreateMachine(machineData);
             case ItemType.Processable:
                 if (data is not ProcessableData processableData) throw new InvalidCastException("ItemData is not ProcessableData");
 
@@ -43,6 +44,21 @@ public static class ItemFactory
                 return box;
             default:
                 throw new ArgumentOutOfRangeException($"Unhandled ItemType: {data.type}");
+        }
+    }
+
+    // Maps a machine's process type to its concrete subclass. Falls back to the
+    // base Machine for machineType.None or any type without a dedicated class.
+    private static Machine CreateMachine(MachineData machineData)
+    {
+        switch (machineData.processType)
+        {
+            case machineType.Furnace:  return new Furnace(machineData);
+            case machineType.Hammer:   return new Hammer(machineData);
+            case machineType.Crucible: return new Crucible(machineData);
+            case machineType.Grinder:  return new Grinder(machineData);
+            case machineType.Mixer:    return new Mixer(machineData);
+            default:                   return new Machine(machineData);
         }
     }
 

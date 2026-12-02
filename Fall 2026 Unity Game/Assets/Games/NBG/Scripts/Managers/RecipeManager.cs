@@ -54,6 +54,13 @@ public class RecipeManager : MonoBehaviour
         }
     }
 
+    private void Awake()
+    {
+        // Assign the singleton so RecipeManager.Instance resolves instead of
+        // always logging null. GameManager also holds a direct reference.
+        _instance = this;
+    }
+
     private void Start()
     {
         GameManager.Instance.conveyorManager.MachineAdd += (Machine machine) =>
