@@ -8,6 +8,7 @@ using UnityEngine.InputSystem;
 public class MetaPlayerMovement : MonoBehaviour
 {
     [SerializeField] private float speed = 20f;
+    [SerializeField] private GameDatabase gameDatabase;
     
     private Vector2 movement;
     private Rigidbody2D rb;
@@ -18,11 +19,11 @@ public class MetaPlayerMovement : MonoBehaviour
 
     private (float halfWidth, float halfHeight) worldDimensions;
 
-    public UnityEvent Selected;
+    public UnityEvent<GameObject> Selected;
 
     private void Awake()
     {
-        speed = speed + GameCompletion.GamesBeat * 27;
+        speed = speed + GameDatabase.GamesBeat * 27;
         rb = GetComponent<Rigidbody2D>();
         sfx = GetComponent<SFXPlayer>();
         moveSfx = GetComponent<AudioSource>();
@@ -78,7 +79,7 @@ public class MetaPlayerMovement : MonoBehaviour
 
     public void Select(InputAction.CallbackContext context)
     {
-        Selected.Invoke();
+        Selected.Invoke(gameObject);
     }
     
 }

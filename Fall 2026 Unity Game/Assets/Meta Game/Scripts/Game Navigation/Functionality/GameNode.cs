@@ -2,6 +2,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using System.Collections;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(SFXPlayer))]
 public class GameNode : MonoBehaviour
@@ -10,21 +12,38 @@ public class GameNode : MonoBehaviour
     [SerializeField] Image thumbnailImage;
     [SerializeField] TextMeshProUGUI titleText;
     [SerializeField] float pullStrength = 500f;
+    private GameObject fade;
+    [SerializeField] float fadeOutTime = 2f;
     private SFXPlayer sfx;
     private string sceneToLoad;
+    private Color color;
 
     private void Awake()
     {
         sfx = GetComponent<SFXPlayer>();
     }
 
-    private void LoadScene()
+    private void Start()
+    {
+        fade = GameObject.FindGameObjectWithTag("Fade");
+    }
+    private void LoadScene(GameObject player)
     {
         if (sceneToLoad == null)
             return;
 
+        StartCoroutine(LoadSceneSequence(player));
+    }
+
+    IEnumerator LoadSceneSequence(GameObject player)
+    {
+        player.GetComponent<PlayerInput>().enabled = false;
+        fade.GetComponent<SmoothColor>().SetBaseColor(new Color(color.r, color.g, color.b, 0), 0f);
+        fade.GetComponent<SmoothColor>().ChangeAlpha(255,fadeOutTime);
+        yield return new WaitForSeconds(fadeOutTime);
         SceneManager.LoadScene(sceneToLoad);
     }
+
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -63,5 +82,6 @@ public class GameNode : MonoBehaviour
         thumbnailImage.sprite = entry.thumbnail;
         titleText.text = entry.displayName;
         sceneToLoad = entry.sceneName;
+        color = entry.color;
     }
 }
