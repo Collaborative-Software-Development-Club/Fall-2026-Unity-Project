@@ -6,6 +6,8 @@ using UnityEngine.Events;
 
 public class CADE_RuleUIManager : MonoBehaviour
 {
+    public UnityEvent discoveredRule = new UnityEvent();
+
     private Dictionary<int, string> AllRules = new Dictionary<int, string>();
     private Dictionary<int, string> DiscoveredRules;
     private Dictionary<int, string> SeenRules;
@@ -48,6 +50,7 @@ public class CADE_RuleUIManager : MonoBehaviour
         // Only do if rule is not already there
         if (!DiscoveredRules.ContainsKey(ruleId))
         {
+            discoveredRule.Invoke();
             DiscoveredRules.Add(ruleId, AllRules[ruleId]);
             Debug.Log("Added discovered rules " + ruleId);
 

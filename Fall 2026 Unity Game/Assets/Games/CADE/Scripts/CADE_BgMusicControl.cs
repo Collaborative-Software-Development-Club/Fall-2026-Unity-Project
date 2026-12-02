@@ -21,15 +21,9 @@ public class CADE_BgMusicControl: MonoBehaviour {
         yield return new WaitForSeconds(1.0f);
         auds.volume = 0f;
         auds.Play();
-        auds.volume += 0.06f;
+        auds.volume += 0.05f;
         yield return new WaitForSeconds(0.5f);
-        auds.volume += 0.06f;
-        yield return new WaitForSeconds(0.5f);
-        auds.volume += 0.06f;
-        yield return new WaitForSeconds(0.5f);
-        auds.volume += 0.06f;
-        yield return new WaitForSeconds(0.5f);
-        auds.volume += 0.06f;
+        auds.volume += 0.05f;
         yield return new WaitForSeconds(0.5f);
     }
 }

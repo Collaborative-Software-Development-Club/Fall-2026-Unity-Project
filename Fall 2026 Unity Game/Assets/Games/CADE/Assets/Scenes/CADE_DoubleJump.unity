@@ -1689,6 +1689,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!1 &239522024 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3791795589643835644, guid: 1584ae41ae2a4ca43aac8d934b97f3a4, type: 3}
@@ -1830,7 +1833,7 @@ Transform:
   m_GameObject: {fileID: 660637800}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 103.1, y: 9.7, z: 9.35304}
+  m_LocalPosition: {x: 103.51853, y: 9.7, z: 9.35304}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1921,6 +1924,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!61 &681270247
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2087,6 +2093,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!61 &689821519
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2253,6 +2262,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!61 &745616446
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2410,6 +2422,14 @@ PrefabInstance:
       propertyPath: rulesPanel
       value: 
       objectReference: {fileID: 139104002}
+    - target: {fileID: 4941541768937122387, guid: 724c43bdda2fed9439fa93bed90be88e, type: 3}
+      propertyPath: discoveredRule.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 669603986}
+    - target: {fileID: 4941541768937122387, guid: 724c43bdda2fed9439fa93bed90be88e, type: 3}
+      propertyPath: discoveredRule.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SmartyPants
+      objectReference: {fileID: 0}
     - target: {fileID: 7622402008088198605, guid: 724c43bdda2fed9439fa93bed90be88e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 572.1509
@@ -2615,6 +2635,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!61 &861571585
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2781,6 +2804,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!61 &934183467
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3010,7 +3036,7 @@ Transform:
   m_GameObject: {fileID: 1115283711}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.1519105, y: 0.80771005, z: -6.58138}
+  m_LocalPosition: {x: 1.675072, y: 0.80771005, z: -6.58138}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3061,6 +3087,7 @@ GameObject:
   - component: {fileID: 1239497699}
   - component: {fileID: 1239497701}
   - component: {fileID: 1239497702}
+  - component: {fileID: 1239497703}
   m_Layer: 0
   m_Name: Bushes
   m_TagString: Untagged
@@ -3452,6 +3479,103 @@ MonoBehaviour:
         m_CallState: 2
   playerRb: {fileID: 1036055805}
   force: 3000
+--- !u!82 &1239497703
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1239497697}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 469d923db3d594439b1f6e65ba879abf, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1317160402
 GameObject:
   m_ObjectHideFlags: 0
@@ -3513,6 +3637,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!61 &1317160405
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3679,6 +3806,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!61 &1345402686
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3868,6 +3998,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!61 &1508184844
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4034,6 +4167,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!61 &1594524975
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4200,6 +4336,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!61 &1623243728
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4366,6 +4505,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!61 &1630425479
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4532,6 +4674,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!61 &1812725402
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4798,7 +4943,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2706126261876000000, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.0990605
+      value: 4.622222
       objectReference: {fileID: 0}
     - target: {fileID: 2706126261876000000, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
       propertyPath: m_LocalPosition.y
@@ -106287,6 +106432,16 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
+  - first: {x: 113, y: 34, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 0
+      m_TileSpriteIndex: 2
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
   - first: {x: 222, y: 34, z: 0}
     second:
       serializedVersion: 2
@@ -130379,7 +130534,7 @@ Tilemap:
       m_AllTileFlags: 1073741825
   m_AnimatedTiles: {}
   m_TileAssetArray:
-  - m_RefCount: 194
+  - m_RefCount: 195
     m_Data: {fileID: 11400000, guid: 33ff01c0fff71624c888c2bca05d4808, type: 2}
   - m_RefCount: 7172
     m_Data: {fileID: 11400000, guid: 107a3fef5d9358044bc299cb7936cb89, type: 2}
@@ -130402,7 +130557,7 @@ Tilemap:
     m_Data: {fileID: -6787906549596537222, guid: 1c0a1bbad5375984aa08b24eb34cee82, type: 3}
   - m_RefCount: 7172
     m_Data: {fileID: 2121141309, guid: 1c0a1bbad5375984aa08b24eb34cee82, type: 3}
-  - m_RefCount: 194
+  - m_RefCount: 195
     m_Data: {fileID: 395977663950121448, guid: 1c0a1bbad5375984aa08b24eb34cee82, type: 3}
   - m_RefCount: 15
     m_Data: {fileID: 2577274445040687833, guid: 1c0a1bbad5375984aa08b24eb34cee82, type: 3}
@@ -130417,7 +130572,7 @@ Tilemap:
   - m_RefCount: 15
     m_Data: {fileID: 1118085870, guid: 1c0a1bbad5375984aa08b24eb34cee82, type: 3}
   m_TileMatrixArray:
-  - m_RefCount: 12548
+  - m_RefCount: 12549
     m_Data:
       e00: 1
       e01: 0
@@ -130436,7 +130591,7 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 12548
+  - m_RefCount: 12549
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   - m_RefCount: 0
     m_Data: {r: 1.06574e-40, g: 1.06574e-40, b: 1.06574e-40, a: 1.06574e-40}
@@ -130849,6 +131004,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2447228507017309030, guid: 1584ae41ae2a4ca43aac8d934b97f3a4, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 2748936b8d983f34aa1e0cb2dee812f2, type: 3}
     - target: {fileID: 3791795589643835644, guid: 1584ae41ae2a4ca43aac8d934b97f3a4, type: 3}
       propertyPath: m_Name
       value: Power Up

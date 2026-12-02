@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -13,12 +14,19 @@ public class CADE_LaunchBush : MonoBehaviour
     [SerializeField] 
     private float force;
 
+    private AudioSource auds;
+
     private bool inBush = false;
+
+    private void Start() {
+        auds = GetComponent<AudioSource>();
+    }
 
     public void LaunchPlayer()
     {
         if (inBush)
         {
+            auds.Play();
             playerRb.AddForceY(force);
             Debug.Log("Launched");
 
