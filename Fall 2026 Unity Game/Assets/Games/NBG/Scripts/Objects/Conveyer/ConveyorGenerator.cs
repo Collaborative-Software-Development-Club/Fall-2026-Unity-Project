@@ -84,6 +84,8 @@ public class ConveyorGenerator : MonoBehaviour
     // Counts how many conveyor tiles currently hold a logical item, used to cap the trickle.
     private int CountOccupiedBeltTiles()
     {
+        PruneDestroyedRenderers();
+
         int count = 0;
         foreach (ConveyorRenderer cr in _conveyorRenderers)
         {
@@ -92,6 +94,15 @@ public class ConveyorGenerator : MonoBehaviour
                 count++;
         }
         return count;
+    }
+
+    // Placing a machine destroys the ConveyorRenderer component on that tile (the
+    // GameObject lives on with a MachineRenderer instead). The destroyed component
+    // is left in this list as a Unity "fake null", and touching it throws
+    // MissingReferenceException. Drop those entries so spawning never hits a dead tile.
+    private void PruneDestroyedRenderers()
+    {
+        _conveyorRenderers.RemoveAll(cr => cr == null);
     }
 
     private void GenerateConveyors()
@@ -193,8 +204,12 @@ public class ConveyorGenerator : MonoBehaviour
     {
         if (itemData == null) return false;
 
+        // Drop any tiles whose ConveyorRenderer was destroyed by a machine placement,
+        // and skip the null check in the filter, so we never call into a dead object.
+        PruneDestroyedRenderers();
+
         List<ConveyorRenderer> availableConveyors =
-            _conveyorRenderers.Where(cr => cr.GetConveyor().HasSpace()).ToList();
+            _conveyorRenderers.Where(cr => cr != null && cr.GetConveyor() != null && cr.GetConveyor().HasSpace()).ToList();
 
         if (availableConveyors.Count == 0) return false;
 
