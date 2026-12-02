@@ -24,11 +24,10 @@ public class Tutorial : TaskList
         };
         
         //TODO: Add machine remove
-        Debug.LogWarning("No Stage 2: Machine removal");
-        
+
         TextController.Instance.OnScreenClick += () =>
         {
-            if (GetCurrentTaskIndex() > 2)
+            if (GetCurrentTaskIndex() > 0)
                 CompleteTask();
         };
     }

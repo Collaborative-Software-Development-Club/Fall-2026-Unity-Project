@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProcessableData
   text: Steel Screw
   value: 0
-  icon: {fileID: 0}
+  icon: {fileID: 6937859047048057668, guid: 90838bd8921b70445b7db8f5d089ba70, type: 3}
   type: 2
   rarity: 3
   isConsumable: 0

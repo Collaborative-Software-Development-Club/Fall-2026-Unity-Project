@@ -51,7 +51,17 @@ public class ConveyorItemRenderer : MonoBehaviour, IHoverable
         if (!itemRenderer)
             itemRenderer = GetComponentInChildren<SpriteRenderer>();
 
-        if (!itemRenderer || sprite == null) return;
+        if (!itemRenderer) return;
+
+        if (sprite == null)
+        {
+            // No icon on this item's data. Leaving the renderer as-is makes the item
+            // invisible on the belt (the prefab has no default sprite), which looks
+            // like the item vanished. Warn so the missing icon is obvious and easy to
+            // find, naming the item if we have it.
+            Debug.LogWarning($"[ConveyorItemRenderer] '{(_item != null ? _item.GetDisplayName() : name)}' has no icon assigned; it will be invisible on the belt. Assign an icon on its ItemData.", this);
+            return;
+        }
 
         itemRenderer.sprite = sprite;
     }

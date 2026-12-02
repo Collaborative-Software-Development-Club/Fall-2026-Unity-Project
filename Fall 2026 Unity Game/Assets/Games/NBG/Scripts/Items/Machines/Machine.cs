@@ -199,7 +199,10 @@ public class Machine : Item, IConveyorable
 
         // Report the craft so the recipe book can record it.
         if (crafted && _processor.LastCraftedRecipe != null)
+        {
             OnCraft?.Invoke(_processor.LastCraftedRecipe, machineData);
+            Debug.Log($"[CRAFT] {machineData.name} crafted {_processor.LastCraftedRecipe.name}");
+        }
 
         return crafted;
     }

@@ -25,6 +25,11 @@ public class MultiItemProcessor : ItemProcessor
     private bool _dirty = true;
     private Recipe _matchedRecipe;
 
+    // Rotates which recipe wins when several are equally valid for the same buffer
+    // (e.g. Steel Ingot can become a Steel Gear or a Steel Screw). Without rotation the
+    // first one in the list always won, so the machine only ever made gears.
+    private int _tieBreakRotation;
+
     public MultiItemProcessor(List<Recipe> recipes)
     {
         _recipes = recipes ?? new List<Recipe>();
@@ -109,6 +114,11 @@ public class MultiItemProcessor : ItemProcessor
 
         _dirty = true;
         LastCraftedRecipe = recipe;
+
+        // Advance the tie-break rotation so the next craft prefers a different one of
+        // the equally-valid recipes (gear this time, screw next time, etc.).
+        _tieBreakRotation++;
+
         return true;
     }
 
@@ -153,28 +163,47 @@ public class MultiItemProcessor : ItemProcessor
         return _usableInputs.Count > 0;
     }
 
-    // Finds the most specific recipe the buffer can satisfy, or null. Cached until the buffer changes
+    // Finds a recipe the buffer can satisfy, or null. Cached until the buffer changes.
+    // Among recipes that are equally specific (same ingredient count) and all satisfied,
+    // it rotates which one wins each craft so competing recipes on the same ingredient
+    // (Steel Ingot -> Steel Gear vs Steel Ingot -> Steel Screw) both get made instead of
+    // only ever the first in the list.
     private Recipe GetMatchedRecipe()
     {
         if (!_dirty) return _matchedRecipe;
 
-        _matchedRecipe = null;
+        // Collect every recipe that could craft right now (satisfied and not holding
+        // back for a bigger recipe in progress).
+        List<Recipe> candidates = new List<Recipe>();
+        int topSize = -1;
+
         foreach (Recipe recipe in _recipesBySpecificity)
         {
             if (!IsSatisfied(_recipeInputs[recipe])) continue;
 
             // Don't fire this recipe yet if a bigger recipe is already partly assembled
             // and firing this one would eat an ingredient that bigger recipe still needs.
-            // Example: the Hammer holds a Carbon Chunk toward "Carbon + Ceramic -> Crucible
-            // Box"; without this guard the single-input "Carbon -> Coal" recipe fires first
-            // every tick and the box ingredients can never meet. The buffer has to already
-            // hold part of the bigger recipe, so a machine never stalls waiting on an
-            // ingredient that isn't on its way.
             if (IsBlockedByLargerRecipeInProgress(recipe)) continue;
 
-            _matchedRecipe = recipe;
-            break;
+            int size = _recipeInputs[recipe].Values.Sum();
+
+            // Prefer the most specific recipe. Once we've found candidates at the top
+            // size, ignore smaller ones (they'd rob ingredients from the bigger craft).
+            if (candidates.Count == 0)
+            {
+                topSize = size;
+                candidates.Add(recipe);
+            }
+            else if (size == topSize)
+            {
+                candidates.Add(recipe);
+            }
         }
+
+        if (candidates.Count == 0)
+            _matchedRecipe = null;
+        else
+            _matchedRecipe = candidates[_tieBreakRotation % candidates.Count];
 
         _dirty = false;
         return _matchedRecipe;

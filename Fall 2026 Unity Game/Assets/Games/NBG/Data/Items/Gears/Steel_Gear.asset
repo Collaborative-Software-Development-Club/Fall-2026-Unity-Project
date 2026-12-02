@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProcessableData
   text: Steel Gear
   value: 0
-  icon: {fileID: 0}
+  icon: {fileID: 6192504410459055345, guid: eaf02ede91e22234ca377c515226e66f, type: 3}
   type: 2
   rarity: 3
   isConsumable: 0

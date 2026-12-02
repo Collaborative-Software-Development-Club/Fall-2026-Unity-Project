@@ -128,6 +128,13 @@ public class MachineRenderer : PlaceableObj
             spriteRenderer.enabled = true;
 
         _touchedItems.Add(itemRenderer);
+
+        // The crafted item now exists as a visible belt item, so drain it from the
+        // machine's logical output inventory. Otherwise the output slots stay full
+        // (EmptyOutput only ever made a visual copy), OutputsFit keeps failing, and
+        // the machine jams, taking in ingredients but never crafting again. This is
+        // why Steel Ingots went into the press and nothing came out.
+        _machine.GetOutputInventory().RemoveItemFromInventory(added.Item, added.Quantity);
     }
 
     // Replaces a plain item renderer with an UnboxableConveyorItem when the item is a
@@ -198,6 +205,8 @@ public class MachineRenderer : PlaceableObj
         // is what spawns the finished item back onto the belt.
         bool accepted = _machine.AddItemToInput(itemRenderer.Item);
         if (!accepted) return;
+
+        Debug.Log($"[TAKE] {_machine.GetName()} took in {itemRenderer.Item.GetDisplayName()}");
 
         itemRenderer.DetachFromBelt();
         Destroy(itemRenderer.gameObject);
