@@ -1,12 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.Data;
-using TMPro;
-using Unity.Collections;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.UIElements;
-using UnityEngine.WSA;
 
 public class CADE_RuleManager : MonoBehaviour
 {

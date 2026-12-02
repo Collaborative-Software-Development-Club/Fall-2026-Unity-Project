@@ -1,11 +1,6 @@
 using System;
-using System.ComponentModel.Design;
-using UnityEditor.Media;
 using UnityEngine;
-using UnityEngine.Events;
-using Unity.Mathematics;
 using UnityEngine.SceneManagement;
-using TMPro;
 using System.Collections.Generic;
 public class GameStateManager : MonoBehaviour
 {
