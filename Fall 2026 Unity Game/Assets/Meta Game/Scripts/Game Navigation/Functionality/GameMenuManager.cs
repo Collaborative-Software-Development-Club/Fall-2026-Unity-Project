@@ -15,7 +15,10 @@ public class GameMenuManager : MonoBehaviour
     private void Start()
     {
         var gameNodes = CreateNodes();
-        StartCoroutine(DisplayNodes(gameNodes));
+        if(!GameDatabase.EnteredGame)
+        {
+            StartCoroutine(DisplayNodes(gameNodes));
+        }
     }
 
     private List<GameObject> CreateNodes()

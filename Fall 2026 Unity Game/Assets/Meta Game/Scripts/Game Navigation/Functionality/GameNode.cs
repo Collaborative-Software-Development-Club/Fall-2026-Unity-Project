@@ -26,6 +26,10 @@ public class GameNode : MonoBehaviour
     private void Start()
     {
         fade = GameObject.FindGameObjectWithTag("Fade");
+        if(GameDatabase.EnteredGame)
+        {
+            gameObject.transform.localScale = Vector3.one;
+        }
     }
     private void LoadScene(GameObject player)
     {
