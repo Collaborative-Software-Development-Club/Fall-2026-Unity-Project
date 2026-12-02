@@ -4,22 +4,31 @@ using UnityEngine.InputSystem;
 
 
 [RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent (typeof(SFXPlayer))]
 public class MetaPlayerMovement : MonoBehaviour
 {
     [SerializeField] private float speed = 20f;
+    
     private Vector2 movement;
     private Rigidbody2D rb;
+    private SFXPlayer sfx;
+
 
 
     private (float halfWidth, float halfHeight) worldDimensions;
 
     public UnityEvent Selected;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Awake()
     {
         speed = speed + GameCompletion.GamesBeat * 27;
         rb = GetComponent<Rigidbody2D>();
+        sfx = GetComponent<SFXPlayer>();
+    }
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
         GetWorldDimensions();
     }
 
@@ -51,7 +60,13 @@ public class MetaPlayerMovement : MonoBehaviour
         else if (rb.transform.position.y < -worldDimensions.halfHeight) wrappedY = worldDimensions.halfHeight;
         else if (rb.transform.position.y > worldDimensions.halfHeight) wrappedY = -worldDimensions.halfHeight;
 
-        rb.transform.position = new Vector3(wrappedX, wrappedY, rb.transform.position.z);
+        Vector3 wrappedPosition = new Vector3(wrappedX, wrappedY, rb.transform.position.z);
+
+        if(!wrappedPosition.Equals(rb.transform.position))
+        {
+            rb.transform.position = wrappedPosition;
+            sfx.PlayAudioClip("loop", 0.05f);
+        }
     }
 
     public void Select(InputAction.CallbackContext context)
