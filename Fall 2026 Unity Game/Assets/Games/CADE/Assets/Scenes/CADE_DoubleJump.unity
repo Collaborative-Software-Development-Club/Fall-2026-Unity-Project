@@ -1689,6 +1689,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!1 &239522024 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3791795589643835644, guid: 1584ae41ae2a4ca43aac8d934b97f3a4, type: 3}
@@ -1830,7 +1833,7 @@ Transform:
   m_GameObject: {fileID: 660637800}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 103.1, y: 9.7, z: 9.35304}
+  m_LocalPosition: {x: 103.517784, y: 9.7, z: 9.35304}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1921,6 +1924,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!61 &681270247
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2087,6 +2093,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!61 &689821519
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2253,6 +2262,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!61 &745616446
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2623,6 +2635,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!61 &861571585
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2789,6 +2804,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!61 &934183467
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3018,7 +3036,7 @@ Transform:
   m_GameObject: {fileID: 1115283711}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.1519105, y: 0.80771005, z: -6.58138}
+  m_LocalPosition: {x: 1.6741402, y: 0.80771005, z: -6.58138}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3069,6 +3087,7 @@ GameObject:
   - component: {fileID: 1239497699}
   - component: {fileID: 1239497701}
   - component: {fileID: 1239497702}
+  - component: {fileID: 1239497703}
   m_Layer: 0
   m_Name: Bushes
   m_TagString: Untagged
@@ -3460,6 +3479,103 @@ MonoBehaviour:
         m_CallState: 2
   playerRb: {fileID: 1036055805}
   force: 3000
+--- !u!82 &1239497703
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1239497697}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 469d923db3d594439b1f6e65ba879abf, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1317160402
 GameObject:
   m_ObjectHideFlags: 0
@@ -3521,6 +3637,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!61 &1317160405
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3687,6 +3806,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!61 &1345402686
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3876,6 +3998,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!61 &1508184844
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4042,6 +4167,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!61 &1594524975
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4208,6 +4336,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!61 &1623243728
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4374,6 +4505,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!61 &1630425479
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4540,6 +4674,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  isWinArea: 0
+  win: {fileID: 0}
+  bgSource: {fileID: 0}
 --- !u!61 &1812725402
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4806,7 +4943,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2706126261876000000, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.0990605
+      value: 4.62129
       objectReference: {fileID: 0}
     - target: {fileID: 2706126261876000000, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
       propertyPath: m_LocalPosition.y
