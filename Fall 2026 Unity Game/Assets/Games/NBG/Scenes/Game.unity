@@ -911,28 +911,14 @@ MonoBehaviour:
   _cellOffset: {x: 1.7, y: 0.35}
   itemsToGenerate:
   - ItemData: {fileID: 11400000, guid: 73932c9183846c345b9d77fec2012e96, type: 2}
-    Quantity: 10
+    Quantity: 8
   - ItemData: {fileID: 11400000, guid: 4d078765016d8764989e94cefba96660, type: 2}
-    Quantity: 1
+    Quantity: 8
   - ItemData: {fileID: 11400000, guid: c3924e684dbd0de4da4d3c63c32a0737, type: 2}
-    Quantity: 1
+    Quantity: 3
   - ItemData: {fileID: 11400000, guid: e946112052facd449845783d09c74ec4, type: 2}
     Quantity: 1
-  - ItemData: {fileID: 11400000, guid: 2f658d7c0e6e1434c92f5a3fd6c8ed65, type: 2}
-    Quantity: 1
   - ItemData: {fileID: 11400000, guid: 752eab726d723d04eb73b159b9725de7, type: 2}
-    Quantity: 1
-  - ItemData: {fileID: 11400000, guid: 82a65b2c2aae48c4f9bde603aa75ab9c, type: 2}
-    Quantity: 1
-  - ItemData: {fileID: 11400000, guid: a0184486dee77d541bf026abe4c59536, type: 2}
-    Quantity: 1
-  - ItemData: {fileID: 11400000, guid: c4828ebab4a33f947a3a75d0a92680c2, type: 2}
-    Quantity: 1
-  - ItemData: {fileID: 11400000, guid: 1ac4bb822cb546f4b8db508f0e686d02, type: 2}
-    Quantity: 2
-  - ItemData: {fileID: 11400000, guid: 94e78e9718446ad4d9a56f7de4515221, type: 2}
-    Quantity: 1
-  - ItemData: {fileID: 11400000, guid: f02085b240731e747b088d03645305dc, type: 2}
     Quantity: 1
   conveyorVerticalSprite: {fileID: -8374503666061755580, guid: 2db2628c215ce314aafbdcb0dcf9a4af, type: 3}
   conveyorHorizontalSprite: {fileID: -1657521366555931655, guid: 2973c3cfd89f82249b36459432dd7dbd, type: 3}

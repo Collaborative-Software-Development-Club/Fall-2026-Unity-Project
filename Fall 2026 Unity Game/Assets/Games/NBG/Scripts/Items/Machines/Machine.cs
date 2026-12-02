@@ -75,12 +75,16 @@ public class Machine : Item, IConveyorable
     {
         if (item == null) return false;
 
-        // Items that cannot be processed are sent straight through.
-        if (item is not Processable) 
+        // Items this machine can't process are sent straight through to the output
+        // so they ride back onto the belt instead of jamming the line. "Can't process"
+        // means no recipe here uses the item (a non-processable, or a processable this
+        // machine doesn't care about). Items a recipe does use wait for space instead.
+        bool machineUsesItem = item is Processable && _processor.UsesItem(item.GetData());
+        if (!machineUsesItem)
             return AddItemToOutput(item, quantity);
-        
+
         int newIndex = -1;
-        
+
         if (_processor.InsertInput(item.GetData()))
         {
             newIndex = Input.AddItemToInventory(item, quantity);
@@ -264,6 +268,18 @@ public class Machine : Item, IConveyorable
         }
 
         return false;
+    }
+
+    /// <summary>
+    /// True if this machine should take the item in right now. A machine only accepts
+    /// an item when doing so lets it finish a recipe (immediately for single-input
+    /// machines, or together with buffered ingredients for multi-input ones). Items it
+    /// can't yet complete a recipe with pass through on the belt instead of being taken
+    /// in and hidden, which kept draining items out of play.
+    /// </summary>
+    public bool CanAccept(Item item)
+    {
+        return item is Processable && _processor.WouldCompleteRecipe(item.GetData());
     }
 
     public bool IsEmpty() => Input.IsEmpty() && Output.IsEmpty();
