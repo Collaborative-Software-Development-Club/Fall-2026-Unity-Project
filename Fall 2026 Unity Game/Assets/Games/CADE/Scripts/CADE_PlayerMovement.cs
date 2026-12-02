@@ -110,7 +110,14 @@ public class CADE_PlayerMovement : MonoBehaviour
         PlayerSpawnPosition = gameObject.transform.position;
 
         finalSpeed = moveSpeed;
+    }
+
+    private void OnEnable() {
         OnLose.OnEventRaised += ReturnToStart;
+    }
+
+    private void OnDisable() {
+        OnLose.OnEventRaised -= ReturnToStart;
     }
 
     private void Update() {
