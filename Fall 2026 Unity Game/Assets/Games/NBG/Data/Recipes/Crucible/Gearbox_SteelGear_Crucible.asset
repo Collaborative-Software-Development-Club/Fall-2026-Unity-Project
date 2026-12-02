@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Gearbox_SteelGear_Crucible
   m_EditorClassIdentifier: Assembly-CSharp::HeatedRecipe
   inputs:
-  - ItemData: {fileID: 11400000, guid: 7680ffbafcdabe04c8feb2a17dcaa959, type: 2}
+  - ItemData: {fileID: 11400000, guid: dddef1fbc33c3ac48a3c021ce65f0778, type: 2}
     Quantity: 1
   outputs:
-  - ItemData: {fileID: 11400000, guid: dddef1fbc33c3ac48a3c021ce65f0778, type: 2}
+  - ItemData: {fileID: 11400000, guid: 7680ffbafcdabe04c8feb2a17dcaa959, type: 2}
     Quantity: 1
   heatRequired: 100

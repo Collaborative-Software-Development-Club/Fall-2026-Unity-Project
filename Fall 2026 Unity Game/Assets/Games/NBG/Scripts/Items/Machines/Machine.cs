@@ -191,7 +191,13 @@ public class Machine : Item, IConveyorable
     public bool PerformOperation()
     {
         // TODO: Add a timer / operation time
-        return _processor.ProcessInput(Input, Output);
+        bool crafted = _processor.ProcessInput(Input, Output);
+
+        // Report the craft so the recipe book can record it.
+        if (crafted && _processor.LastCraftedRecipe != null)
+            OnCraft?.Invoke(_processor.LastCraftedRecipe, machineData);
+
+        return crafted;
     }
 
     // TODO: Abstract out in the future to have a in-between to the conveyor ( THIS IS GOOD ENOUGH FOR THE PRESENTATION )

@@ -68,6 +68,8 @@ public class MultiItemProcessor : ItemProcessor
 
     public override bool ProcessInput(Inventory Input, Inventory Output)
     {
+        LastCraftedRecipe = null;
+
         Recipe recipe = GetMatchedRecipe();
         if (recipe == null) return false;
 
@@ -106,6 +108,7 @@ public class MultiItemProcessor : ItemProcessor
         }
 
         _dirty = true;
+        LastCraftedRecipe = recipe;
         return true;
     }
 

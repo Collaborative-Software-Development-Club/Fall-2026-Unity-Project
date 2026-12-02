@@ -1,68 +1,94 @@
 using System.Collections.Generic;
-using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
 
-public class SingleItemProcessor : ItemProcessor 
+// Processor for machines whose recipes are strictly one input to one output.
+// Crafting is driven by whatever item is actually sitting in input slot 0, so the
+// output always matches the real input instead of a separately tracked value that
+// could drift out of sync.
+public class SingleItemProcessor : ItemProcessor
 {
-    private List<Recipe> _recipes;
-    private Dictionary<ItemData, ItemData> _items = new();
+    private readonly List<Recipe> _recipes;
 
-    private ItemData _itemToProcess = null;
-    
-    
+    // Input ItemData -> output ItemData
+    private readonly Dictionary<ItemData, ItemData> _outputByInput = new();
+
+    // Input ItemData -> the recipe, so a successful craft can be reported
+    private readonly Dictionary<ItemData, Recipe> _recipeByInput = new();
+
+    // The item currently held for processing. Mirrors input slot 0.
+    private ItemData _held;
+
     public SingleItemProcessor(List<Recipe> recipes)
     {
-        _recipes = recipes;
-        
-        // Recipes should be assumed to have a 1 to 1 ratio due to the nature of this function
+        _recipes = recipes ?? new List<Recipe>();
+
         foreach (Recipe recipe in _recipes)
         {
-            _items[recipe.GetInputs[0].ItemData] = recipe.GetOutputs[0].ItemData;
-            
+            if (recipe == null || recipe.GetInputs.Count == 0 || recipe.GetOutputs.Count == 0)
+                continue;
+
+            ItemData input = recipe.GetInputs[0].ItemData;
+            if (input == null) continue;
+
+            _outputByInput[input] = recipe.GetOutputs[0].ItemData;
+            _recipeByInput[input] = recipe;
+
             if (recipe.GetInputs.Count > 1)
-                Debug.LogWarning(recipe.name + " has more than 1 input in a single item processor");
+                Debug.LogWarning($"{recipe.name} has more than 1 input in a single item processor");
             if (recipe.GetOutputs.Count > 1)
-                Debug.LogWarning(recipe.name + " has more than 1 output in a single item processor");
+                Debug.LogWarning($"{recipe.name} has more than 1 output in a single item processor");
         }
     }
-    
+
     public override bool InsertInput(ItemData itemData)
     {
-        // If it can't get the output it just puts in the input
-        if (_itemToProcess) return false;
-        
-        _itemToProcess =  itemData;
+        // Only hold one item at a time, and only one this machine has a recipe for.
+        if (_held != null) return false;
+        if (itemData == null || !_outputByInput.ContainsKey(itemData)) return false;
+
+        _held = itemData;
         return true;
     }
 
-    public override bool ProcessInput(Inventory Input, Inventory Output)
+    public override bool ProcessInput(Inventory input, Inventory output)
     {
-        if (!_itemToProcess) return false;
+        LastCraftedRecipe = null;
 
-        InventorySlot slot = Input.GetItemAt(0);
-        if (slot == null || slot.GetItem() == null || slot.GetQuantity() <= 0)
+        // Drive everything from the real item in slot 0 so the output can never
+        // be for a different item than the one being consumed.
+        InventorySlot slot = input.GetItemAt(0);
+        Item slotItem = slot?.GetItem();
+        if (slotItem == null || slot.GetQuantity() <= 0) return false;
+
+        ItemData inputData = slotItem.GetData();
+        if (inputData == null || !_outputByInput.TryGetValue(inputData, out ItemData outputData))
             return false;
 
-        ItemData outputData = _items.GetValueOrDefault(_itemToProcess, _itemToProcess);
         Item outputItem = ItemFactory.CreateItemFromSO(outputData);
         if (outputItem == null) return false;
 
-        // Adding to Output raises OnItemAdded, which is what shows the item leaving.
-        int addedIndex = Output.AddItemToInventory(outputItem);
+        // Adding to output raises OnItemAdded, which is what shows the item leaving.
+        int addedIndex = output.AddItemToInventory(outputItem);
         if (addedIndex < 0) return false;
 
-        Input.RemoveFromSlot(0, slot.GetQuantity());
-        _itemToProcess = null;
+        input.RemoveFromSlot(0, 1);
+        LastCraftedRecipe = _recipeByInput.GetValueOrDefault(inputData);
+
+        // Clear the held item only when the slot is now empty.
+        InventorySlot remaining = input.GetItemAt(0);
+        if (remaining?.GetItem() == null || remaining.GetQuantity() <= 0)
+            _held = null;
+
         return true;
     }
 
     public override bool CanAddItem(ItemData itemData)
     {
-        return !_itemToProcess;
+        return _held == null && itemData != null && _outputByInput.ContainsKey(itemData);
     }
 
     public override bool CanAddItem()
     {
-        return !_itemToProcess;
+        return _held == null;
     }
 }
