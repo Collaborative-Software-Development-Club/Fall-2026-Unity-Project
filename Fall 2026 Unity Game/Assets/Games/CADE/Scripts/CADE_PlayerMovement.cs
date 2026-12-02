@@ -89,6 +89,7 @@ public class CADE_PlayerMovement : MonoBehaviour
     private bool isSticky = false;
     private bool isInvSticky = false;
     private bool isTouchingNorm = false;
+    private bool isFacingLeft = false;
 
     public UnityEvent<int> OnMoonGravityRuleDiscovery = new UnityEvent<int>();
     private bool hasMoonGravity = false;
@@ -151,7 +152,24 @@ public class CADE_PlayerMovement : MonoBehaviour
 
         bool pressingOnWall = (isTouchingWallRight && horizontalMovement > 0f) || (isTouchingWallLeft && horizontalMovement < 0f);
 
+        if (pressingOnWall && isTouchingWallLeft)
+        {
+            animator.SetBool("pressingWall", true);
+            isFacingLeft = false;
+        }
+        else if (pressingOnWall && isTouchingWallRight)
+        {
+            animator.SetBool("pressingWall", true);
+            isFacingLeft = true;
+        }
+        else
+        {
+            animator.SetBool("pressingWall", false);
+        }
+
         isWallSliding = !isGrounded() && pressingOnWall && rb.linearVelocityY < 0f;
+
+        animator.SetBool("inAir", !isGrounded());
 
         if (wallJumpLockCounter > 0f) { 
             wallJumpLockCounter -= Time.deltaTime;
@@ -186,6 +204,8 @@ public class CADE_PlayerMovement : MonoBehaviour
         else
             rb.constraints &= ~RigidbodyConstraints2D.FreezePositionX;
 
+        sprite.flipX = isFacingLeft;
+
     }
 
     private void ReturnToStart()
@@ -201,7 +221,11 @@ public class CADE_PlayerMovement : MonoBehaviour
 
         if (context.performed)
         {
-            animator.SetBool("isRunning", true);
+            if (horizontalMovement != 0)
+            {
+                animator.SetBool("isRunning", true);
+            }
+            
         }
         else if (context.canceled)
         {
@@ -217,11 +241,11 @@ public class CADE_PlayerMovement : MonoBehaviour
 
         if (horizontalMovement < 0)
         {
-            sprite.flipX = true;
+            isFacingLeft = true;
         }
-        else
+        else if (horizontalMovement > 0)
         {
-            sprite.flipX = false;
+            isFacingLeft = false;
         }
 
     }
