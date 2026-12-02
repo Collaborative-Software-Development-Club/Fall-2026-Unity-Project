@@ -230,6 +230,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CADE_DeathCounter
   audioSource: {fileID: 7174638294439383141}
+  bgSource: {fileID: 2876232031494426485}
   sfxClip: {fileID: 8300000, guid: 4865379d0f1f8f6439e14af226673631, type: 3}
 --- !u!82 &7174638294439383141
 AudioSource:
@@ -244,7 +245,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.507
+  m_Volume: 0.07
   m_Pitch: 1
   Loop: 0
   Mute: 0

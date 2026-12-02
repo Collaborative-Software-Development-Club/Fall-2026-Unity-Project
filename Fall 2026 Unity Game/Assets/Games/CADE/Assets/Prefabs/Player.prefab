@@ -431,6 +431,8 @@ MonoBehaviour:
   sprite: {fileID: 6956185071354521800}
   animator: {fileID: 2502291456628676663}
   walking: {fileID: 8300000, guid: f383db5da81f8fa0b8cfa2aa67fac3db, type: 3}
+  jumping: {fileID: 8300000, guid: bd326b53d28b48192a9c0d75877670ba, type: 3}
+  dashing: {fileID: 8300000, guid: 3e8d198b8abfe0066a034ab0463e291f, type: 3}
   OnMoonGravityRuleDiscovery:
     m_PersistentCalls:
       m_Calls: []
