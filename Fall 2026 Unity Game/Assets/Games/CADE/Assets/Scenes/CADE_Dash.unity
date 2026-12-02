@@ -21585,6 +21585,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5ce50fa286b301e478520cc1cb35d81b, type: 3}
+--- !u!1 &715105331 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3508160847545941977, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
+  m_PrefabInstance: {fileID: 449374248915434751}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &739963448
 GameObject:
   m_ObjectHideFlags: 0
@@ -23995,19 +24000,36 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3508160847545941977, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 449374248915434759}
   m_SourcePrefab: {fileID: 100100000, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
 --- !u!114 &449374248915434752 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 439739213925920962, guid: e18b1daa71e5ca542bd567c02f016d8e, type: 3}
   m_PrefabInstance: {fileID: 449374248915434751}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 715105331}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 35ae8a2b5d98a704c977313ff65f0037, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CADE_Player
+--- !u!114 &449374248915434759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 715105331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3348fadfe96fc349be34b47e9d0d728, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CADE_PlayerDeathAnimation
+  sprite: {fileID: 0}
+  DeathSprite: {fileID: 0}
 --- !u!1839735485 &516443898329453345
 Tilemap:
   m_ObjectHideFlags: 0

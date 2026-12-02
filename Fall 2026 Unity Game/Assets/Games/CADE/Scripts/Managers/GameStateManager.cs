@@ -5,6 +5,7 @@ using System.Collections.Generic;
 public class GameStateManager : MonoBehaviour
 {
     [SerializeField] private CADE_SceneList.Scenes currentScene;
+    [SerializeField] private CADE_PlayerDeathAnimation DeathAnim;
     [SerializeField] private GameEvent winEvent;
     [SerializeField] private GameEvent loseEvent;
     [SerializeField] private CADE_SceneManager sceneManager;
@@ -33,6 +34,7 @@ public class GameStateManager : MonoBehaviour
         sceneManager.ChangeScene((int)nextScene);
     }
     private void loseHandle() { 
+
         SoftResetLevel();
     }
     private void SoftResetLevel() { 

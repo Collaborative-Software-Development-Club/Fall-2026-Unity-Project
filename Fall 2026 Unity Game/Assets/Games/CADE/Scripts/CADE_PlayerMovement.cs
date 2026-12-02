@@ -113,14 +113,6 @@ public class CADE_PlayerMovement : MonoBehaviour
         finalSpeed = moveSpeed;
     }
 
-    private void OnEnable() {
-        OnLose.OnEventRaised += ReturnToStart;
-    }
-
-    private void OnDisable() {
-        OnLose.OnEventRaised -= ReturnToStart;
-    }
-
     private void Update() {
         if (isGrounded()) {
             coyoteTimeCounter = coyoteTime;
@@ -207,12 +199,6 @@ public class CADE_PlayerMovement : MonoBehaviour
 
         sprite.flipX = isFacingLeft;
 
-    }
-
-    private void ReturnToStart()
-    {
-        gameObject.transform.SetPositionAndRotation(PlayerSpawnPosition, new Quaternion());
-        rb.linearVelocity = Vector2.zero;
     }
 
     public void Move(InputAction.CallbackContext context)

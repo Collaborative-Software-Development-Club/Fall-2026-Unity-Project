@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 459856501650526901}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.1728029, y: 0, z: -10}
+  m_LocalPosition: {x: 4.0990605, y: 0, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -135,6 +135,7 @@ GameObject:
   - component: {fileID: 439739213925920962}
   - component: {fileID: 7654066175826891945}
   - component: {fileID: 2502291456628676663}
+  - component: {fileID: 2089123553292845054}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -500,3 +501,21 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2089123553292845054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3508160847545941977}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7e6a15c39628134aa4df9efe357d7a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CADE_PlayerDeathSequence
+  controller: {fileID: 439739213925920962}
+  animator: {fileID: 2502291456628676663}
+  rb: {fileID: 1690886500371233535}
+  DeathSprite: {fileID: 21300000, guid: f6cf3a30a7cd9884eb9cc702a053176b, type: 3}
+  OnLose: {fileID: 11400000, guid: a056e1cc41f33874f9ec98feeb9057b0, type: 2}
+  DeathLength: 0.5
