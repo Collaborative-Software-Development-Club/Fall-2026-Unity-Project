@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 459856501650526901}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.62129, y: 0, z: -10}
+  m_LocalPosition: {x: 0.72794056, y: 0, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -481,7 +481,7 @@ CapsuleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0.010481238, y: -0.0033397377}
-  m_Size: {x: 0.7700498, y: 2}
+  m_Size: {x: 0.7700498, y: 1.9}
   m_Direction: 0
 --- !u!95 &2502291456628676663
 Animator:
@@ -544,7 +544,7 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
+  MinDistance: 0.992649
   MaxDistance: 500
   Pan2D: 0
   rolloffMode: 0
