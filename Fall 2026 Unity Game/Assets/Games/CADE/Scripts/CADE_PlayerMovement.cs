@@ -81,8 +81,10 @@ public class CADE_PlayerMovement : MonoBehaviour
     private Animator animator;
 
     [Header("Audio")] 
-    private AudioSource auds;
     [SerializeField] private AudioClip walking;
+    [SerializeField] private AudioClip jumping;
+    [SerializeField] private AudioClip dashing;
+    private AudioSource auds;
 
     private bool jumpReleased;
     private float horizontalMovement;
@@ -258,6 +260,7 @@ public class CADE_PlayerMovement : MonoBehaviour
             else
                 PerformJump();
         } else if (context.canceled) {
+            auds.Stop();
             CADE_Jump.Cut_Jump(rb, ref jumpReleased);
         }
 
@@ -268,6 +271,7 @@ public class CADE_PlayerMovement : MonoBehaviour
     }
 
     public void PerformJump() {
+        auds.PlayOneShot(jumping);
         if (coyoteTimeCounter <= 0f && extraJumpsRemaining <= 0 && !isWallSliding) return;
         if (itemManager.doubleJumpFlag)
         {
@@ -290,6 +294,7 @@ public class CADE_PlayerMovement : MonoBehaviour
         {
             if (context.performed && Time.time >= nextDashTime)
             {
+                auds.PlayOneShot(dashing);
                 animator.SetBool("isDashing", true);
                 nextDashTime = Time.time + dashCooldown;
                 if (itemManager.dashFlag)

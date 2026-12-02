@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
 using System;
+using System.Collections;
 
 public class CADE_DeathCounter : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class CADE_DeathCounter : MonoBehaviour
     private static string trackedScene = null;
     public static event Action OnDeathRegistered;
     public AudioSource audioSource;
+    public AudioSource bgSource;
     public AudioClip sfxClip;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -52,11 +54,17 @@ public class CADE_DeathCounter : MonoBehaviour
         OnDeathRegistered?.Invoke();
     }
 
-    private void IncrementDeathCount()
-    {
+    private void IncrementDeathCount() {
         audioSource.PlayOneShot(sfxClip);
+        StartCoroutine(deathSound());
         deathCount++;
         UpdateUI();
+    }
+
+    IEnumerator deathSound() {
+        bgSource.Stop();
+        yield return new WaitForSeconds(0.7f);
+        bgSource.Play();
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
