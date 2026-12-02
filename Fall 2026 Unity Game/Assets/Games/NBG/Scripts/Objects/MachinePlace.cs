@@ -1,9 +1,17 @@
+using System;
 using System.Collections.Generic;
 using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
 
 public class MachinePlace
 {
+    /// <summary>
+    /// Fires after a machine is successfully placed on the belt, passing the data
+    /// that was placed. The ConveyorGenerator subscribes to this to drive inbuilt
+    /// machine progression (hand out the next machine box once the current one is placed).
+    /// </summary>
+    public static event Action<MachineData> OnMachinePlaced;
+
     /// <summary>
     /// THIS IS A VERY MUCH TEMP FILE AND SHOULD BE HEAVILY TWEAKED IN THE FUTURE
     /// </summary>
@@ -58,6 +66,8 @@ public class MachinePlace
        newMachineRenderer.Initialize(newMachine, beltDirection, ConveyorGenerator.ItemPrefab, boxSprite);
        conveyorRenderer.Destroy();
        unboxableConveyorItem.Destroy();
+
+       OnMachinePlaced?.Invoke(machineData);
     }
 
     /// <summary>

@@ -31,13 +31,13 @@ public class MachineInteraction : MonoBehaviour, ILeftClickable, IHoverable
 
     public void OnLeftClick()
     {
-        TextController.Instance.QueueNewText(_machine.GetInputInventory().ToString(), 2);
+        TextController.Instance.QueueNewText(_machine.GetInputInventory().ToString(),  TextController.Priorities.MachineInteraction);
     }
 
     public void OnHoverEnter()
     {
-        TextController.Instance.removePriorityFromQueue(1);
-        TextController.Instance.QueueNewText(HoverMessage, 1);
+        TextController.Instance.removePriorityFromQueue(TextController.Priorities.Hover);
+        TextController.Instance.QueueNewText(HoverMessage, TextController.Priorities.Hover);
     }
 
     public void OnHoverExit()

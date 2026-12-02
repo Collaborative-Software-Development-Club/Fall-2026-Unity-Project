@@ -117,6 +117,36 @@ public class MultiItemProcessor : ItemProcessor
         return itemData != null && _usableInputs.Contains(itemData);
     }
 
+    public override bool UsesItem(ItemData itemData)
+    {
+        return itemData != null && _usableInputs.Contains(itemData);
+    }
+
+    // Take the item in only if some recipe still needs more of it than the buffer
+    // already holds. This lets the machine collect the distinct ingredients a recipe
+    // needs (so multi-item recipes still assemble and craft), but stops it from
+    // sucking in extra copies of something it already has enough of, which was
+    // hoarding items off the belt and slowly emptying the game.
+    public override bool WouldCompleteRecipe(ItemData itemData)
+    {
+        if (itemData == null || !_usableInputs.Contains(itemData)) return false;
+
+        foreach (Recipe recipe in _recipesBySpecificity)
+        {
+            Dictionary<ItemData, int> requirements = _recipeInputs[recipe];
+
+            // This recipe has to use the incoming item for taking it to make sense.
+            if (!requirements.TryGetValue(itemData, out int needed)) continue;
+
+            _buffer.TryGetValue(itemData, out int have);
+
+            // There's still a recipe that wants more of this item than we're holding.
+            if (have < needed) return true;
+        }
+
+        return false;
+    }
+
     public override bool CanAddItem()
     {
         // Keep taking input as long as there's a recipe that could use it
