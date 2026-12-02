@@ -10,11 +10,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 534022238180512136, guid: ec9b3e2d76c13d8408557cb4c82a8b9d, type: 3}
       propertyPath: m_Size.x
-      value: 0.8
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 534022238180512136, guid: ec9b3e2d76c13d8408557cb4c82a8b9d, type: 3}
       propertyPath: m_Size.y
-      value: 0.8
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 861197079231172487, guid: ec9b3e2d76c13d8408557cb4c82a8b9d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -70,6 +70,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6630002820347561310, guid: ec9b3e2d76c13d8408557cb4c82a8b9d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 264785400403452994}
+    - targetCorrespondingSourceObject: {fileID: 6630002820347561310, guid: ec9b3e2d76c13d8408557cb4c82a8b9d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5971046472014529111}
+    - targetCorrespondingSourceObject: {fileID: 6630002820347561310, guid: ec9b3e2d76c13d8408557cb4c82a8b9d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1491677173581392892}
   m_SourcePrefab: {fileID: 100100000, guid: ec9b3e2d76c13d8408557cb4c82a8b9d, type: 3}
 --- !u!212 &508780392880216470 stripped
 SpriteRenderer:
@@ -122,3 +128,29 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 7
+--- !u!114 &5971046472014529111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8173253397012982151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8ee8c5509ba27c4682dfdccbe278e36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoverScale
+  scaleSize: 1.2
+  scaleDuration: 0.3
+--- !u!114 &1491677173581392892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8173253397012982151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4182c483bf97864ca5050aa9e0f9e48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoverSFX
