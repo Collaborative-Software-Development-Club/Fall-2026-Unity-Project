@@ -20,7 +20,6 @@ public class HoverScale : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        Debug.Log("Print hello world");
         transform.DOScale(scaleSize, scaleDuration);
     }
     
