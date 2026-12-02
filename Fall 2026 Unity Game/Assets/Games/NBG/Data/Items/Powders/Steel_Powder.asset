@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProcessableData
   text: Steel Powder
   value: 0
-  icon: {fileID: 0}
+  icon: {fileID: -8194283020932778852, guid: 97ffa0e3ca925fa4f9f424ae361e7d55, type: 3}
   type: 2
   rarity: 3
   isConsumable: 0

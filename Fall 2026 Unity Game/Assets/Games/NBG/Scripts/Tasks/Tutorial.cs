@@ -1,16 +1,9 @@
 using UnityEngine;
 
-public class Tutorial : MonoBehaviour
+public class Tutorial : TaskList 
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public override void InitalizeTask()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        Debug.LogWarning("Tutorial not implemented");
     }
 }

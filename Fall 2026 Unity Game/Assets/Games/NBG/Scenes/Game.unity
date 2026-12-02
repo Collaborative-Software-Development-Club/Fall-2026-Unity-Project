@@ -258,6 +258,8 @@ GameObject:
   m_Component:
   - component: {fileID: 141277111}
   - component: {fileID: 141277110}
+  - component: {fileID: 141277113}
+  - component: {fileID: 141277112}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -298,6 +300,41 @@ Transform:
   - {fileID: 760135788}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &141277112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 141277109}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a88b9e48fac13d242a78a90a91f87d59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tutorial
+--- !u!114 &141277113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 141277109}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4608abd5b1d15244998ad2c3f4b72d40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Goals
+  goalList:
+  - {fileID: 11400000, guid: bbaa65d2b9625324eb80d4beb74d8587, type: 2}
+  - {fileID: 11400000, guid: 5ec1bc47bd6064808b53a6dfb61a626a, type: 2}
+  - {fileID: 11400000, guid: 4820b4f0076bd814d8c2712cb9df5988, type: 2}
+  - {fileID: 11400000, guid: 94e78e9718446ad4d9a56f7de4515221, type: 2}
+  - {fileID: 11400000, guid: 04ce2a14012e5a24c9b07e2ecd235a9f, type: 2}
+  - {fileID: 11400000, guid: 9a8674deb747b584ebe5a9791688deab, type: 2}
+  - {fileID: 11400000, guid: 7680ffbafcdabe04c8feb2a17dcaa959, type: 2}
+  - {fileID: 11400000, guid: c4828ebab4a33f947a3a75d0a92680c2, type: 2}
+  - {fileID: 11400000, guid: ef39fd163c768ae49b81e4fce78954bc, type: 2}
+  - {fileID: 11400000, guid: 628eda9808ef97e4eaeacde96f4e0652, type: 2}
 --- !u!1 &452828713
 GameObject:
   m_ObjectHideFlags: 0
