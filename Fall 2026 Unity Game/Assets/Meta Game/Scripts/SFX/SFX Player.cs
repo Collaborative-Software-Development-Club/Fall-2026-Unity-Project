@@ -18,29 +18,23 @@ public class SFXPlayer : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
     private Dictionary<string,AudioClip> ConstructDict()
     {
         var dict = new Dictionary<string, AudioClip>();
-        foreach (var name in  audioNames)
+        for(int i = 0; i  < audioNames.Count; i++)
         {
-            foreach (var audioClip in audioClips)
-            {
-                dict[name] = audioClip;
-            }
+            dict[audioNames[i]] = audioClips[i];
         }
         return dict;
     }
 
     public void PlayAudioClip(string name, float volume)
     {
-        Debug.Log(audioDict);
-        Debug.Log(audioSource);
+        if(!audioDict.ContainsKey(name))
+        {
+            Debug.LogError($"Invalid string {name} passed in PlayAudioClip for game object {gameObject.name}");
+            return;
+        }
         audioSource.PlayOneShot(audioDict[name], volume);
     }
 

@@ -3,13 +3,20 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+[RequireComponent(typeof(SFXPlayer))]
 public class GameNode : MonoBehaviour
 {
     [SerializeField] Canvas gameDisplay;
     [SerializeField] Image thumbnailImage;
     [SerializeField] TextMeshProUGUI titleText;
     [SerializeField] float pullStrength = 500f;
+    private SFXPlayer sfx;
     private string sceneToLoad;
+
+    private void Awake()
+    {
+        sfx = GetComponent<SFXPlayer>();
+    }
 
     private void LoadScene()
     {
@@ -21,12 +28,13 @@ public class GameNode : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        gameDisplay.gameObject.SetActive(true);
+        gameDisplay.gameObject.GetComponent<SmoothScale>().ChangeScale(Vector3.one, 0.5f);
         if(collision.CompareTag("Player"))
         {
             collision.GetComponent<MetaPlayerMovement>().Selected.AddListener(LoadScene);
             float hoverFade = 5f;
             collision.GetComponent<SmoothColor>().ChangeAlpha(hoverFade,1);
+            sfx.PlayAudioClip("hover",0.5f);
         }
     }
 
@@ -41,11 +49,12 @@ public class GameNode : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        gameDisplay.gameObject.SetActive(false);
+        gameDisplay.gameObject.GetComponent<SmoothScale>().ChangeScale(Vector3.zero, 0.5f);
         if (collision.CompareTag("Player"))
         {
             collision.GetComponent<MetaPlayerMovement>().Selected.RemoveAllListeners();
             collision.GetComponent<SmoothColor>().Restore(1f);
+            sfx.PlayAudioClip("leave", 1f);
         }
     }
 
