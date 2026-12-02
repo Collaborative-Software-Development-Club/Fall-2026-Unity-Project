@@ -74,6 +74,12 @@ public class CADE_PlayerMovement : MonoBehaviour
     private float fallSpeedMultipler = 2f;
 
 
+    [Header("Animation")]
+    [SerializeField]
+    private SpriteRenderer sprite;
+    [SerializeField]
+    private Animator animator;
+
     private bool jumpReleased;
     private float horizontalMovement;
     private float finalSpeed;
@@ -83,6 +89,7 @@ public class CADE_PlayerMovement : MonoBehaviour
     private bool isSticky = false;
     private bool isInvSticky = false;
     private bool isTouchingNorm = false;
+    private bool isFacingLeft = false;
 
     public UnityEvent<int> OnMoonGravityRuleDiscovery = new UnityEvent<int>();
     private bool hasMoonGravity = false;
@@ -104,7 +111,14 @@ public class CADE_PlayerMovement : MonoBehaviour
         PlayerSpawnPosition = gameObject.transform.position;
 
         finalSpeed = moveSpeed;
+    }
+
+    private void OnEnable() {
         OnLose.OnEventRaised += ReturnToStart;
+    }
+
+    private void OnDisable() {
+        OnLose.OnEventRaised -= ReturnToStart;
     }
 
     private void Update() {
@@ -138,7 +152,24 @@ public class CADE_PlayerMovement : MonoBehaviour
 
         bool pressingOnWall = (isTouchingWallRight && horizontalMovement > 0f) || (isTouchingWallLeft && horizontalMovement < 0f);
 
+        if (pressingOnWall && isTouchingWallLeft)
+        {
+            animator.SetBool("pressingWall", true);
+            isFacingLeft = false;
+        }
+        else if (pressingOnWall && isTouchingWallRight)
+        {
+            animator.SetBool("pressingWall", true);
+            isFacingLeft = true;
+        }
+        else
+        {
+            animator.SetBool("pressingWall", false);
+        }
+
         isWallSliding = !isGrounded() && pressingOnWall && rb.linearVelocityY < 0f;
+
+        animator.SetBool("inAir", !isGrounded());
 
         if (wallJumpLockCounter > 0f) { 
             wallJumpLockCounter -= Time.deltaTime;
@@ -173,6 +204,8 @@ public class CADE_PlayerMovement : MonoBehaviour
         else
             rb.constraints &= ~RigidbodyConstraints2D.FreezePositionX;
 
+        sprite.flipX = isFacingLeft;
+
     }
 
     private void ReturnToStart()
@@ -186,12 +219,35 @@ public class CADE_PlayerMovement : MonoBehaviour
         horizontalMovement = context.ReadValue<Vector2>().x;
         verticalMovement = context.ReadValue<Vector2>().y;
 
+        if (context.performed)
+        {
+            if (horizontalMovement != 0)
+            {
+                animator.SetBool("isRunning", true);
+            }
+            
+        }
+        else if (context.canceled)
+        {
+            animator.SetBool("isRunning", false);
+        }
+
         if (invertXMov) {
             Debug.Log("Inverting movement");
             LeftRightInvertedDiscovery.Invoke((int)CADE_RandomRulesList.DashRules.LeftRightInverted);
             horizontalMovement *= -1f;
             verticalMovement *= -1f;
         }
+
+        if (horizontalMovement < 0)
+        {
+            isFacingLeft = true;
+        }
+        else if (horizontalMovement > 0)
+        {
+            isFacingLeft = false;
+        }
+
     }
 
     public void Jump(InputAction.CallbackContext context)

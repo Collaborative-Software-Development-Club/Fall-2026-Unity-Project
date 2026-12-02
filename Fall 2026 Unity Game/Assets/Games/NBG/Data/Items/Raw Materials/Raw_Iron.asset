@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProcessableData
   text: Raw Iron
   value: 0
-  icon: {fileID: 6334488703217226755, guid: 21e669845635e754c80a2c4edda2cc17, type: 3}
+  icon: {fileID: 1125583517979574299, guid: 3bc7ca1221a87c4479a42f8f080b2ebf, type: 3}
   type: 2
   rarity: 1
   isConsumable: 0

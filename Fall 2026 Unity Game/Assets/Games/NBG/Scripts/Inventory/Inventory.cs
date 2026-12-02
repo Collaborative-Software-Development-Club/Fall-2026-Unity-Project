@@ -1,5 +1,7 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public struct InventoryChange
@@ -7,7 +9,7 @@ public struct InventoryChange
     public int Index;        
     public int NewQuantity;  
 }
-public class Inventory
+public class Inventory 
 {
     /// <summary>
     /// Gives the amount added
@@ -242,5 +244,16 @@ public class Inventory
         }
 
         return temp;
+    }
+
+    /// <summary>
+    /// Checks if inventory is empty
+    /// </summary>
+    /// <returns>If empty or not</returns>
+    public bool IsEmpty() => slots.All(slot => slot.GetQuantity() <= 0);
+
+    public IEnumerator GetEnumerator()
+    {
+        throw new NotImplementedException();
     }
 }

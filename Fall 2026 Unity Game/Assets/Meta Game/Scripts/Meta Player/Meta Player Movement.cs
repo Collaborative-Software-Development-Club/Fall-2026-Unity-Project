@@ -4,22 +4,34 @@ using UnityEngine.InputSystem;
 
 
 [RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent (typeof(SFXPlayer))]
 public class MetaPlayerMovement : MonoBehaviour
 {
     [SerializeField] private float speed = 20f;
+    [SerializeField] private GameDatabase gameDatabase;
+    
     private Vector2 movement;
     private Rigidbody2D rb;
+    private SFXPlayer sfx;
+    private AudioSource moveSfx;
+
 
 
     private (float halfWidth, float halfHeight) worldDimensions;
 
-    public UnityEvent Selected;
+    public UnityEvent<GameObject> Selected;
+
+    private void Awake()
+    {
+        speed = speed + GameDatabase.GamesBeat * 27;
+        rb = GetComponent<Rigidbody2D>();
+        sfx = GetComponent<SFXPlayer>();
+        moveSfx = GetComponent<AudioSource>();
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        speed = speed + GameCompletion.GamesBeat * 27;
-        rb = GetComponent<Rigidbody2D>();
         GetWorldDimensions();
     }
 
@@ -27,8 +39,13 @@ public class MetaPlayerMovement : MonoBehaviour
     {
         rb.AddForce(movement * speed * Time.fixedDeltaTime,ForceMode2D.Impulse);
         LoopInBounds();
+        ControlMoveAudio();
     }
 
+    private void ControlMoveAudio()
+    {
+        moveSfx.volume = rb.linearVelocity.magnitude / speed;
+    }
     public void Move(InputAction.CallbackContext context)
     {
         movement = context.ReadValue<Vector2>();
@@ -51,12 +68,18 @@ public class MetaPlayerMovement : MonoBehaviour
         else if (rb.transform.position.y < -worldDimensions.halfHeight) wrappedY = worldDimensions.halfHeight;
         else if (rb.transform.position.y > worldDimensions.halfHeight) wrappedY = -worldDimensions.halfHeight;
 
-        rb.transform.position = new Vector3(wrappedX, wrappedY, rb.transform.position.z);
+        Vector3 wrappedPosition = new Vector3(wrappedX, wrappedY, rb.transform.position.z);
+
+        if(!wrappedPosition.Equals(rb.transform.position))
+        {
+            rb.transform.position = wrappedPosition;
+            sfx.PlayAudioClip("loop", 0.05f);
+        }
     }
 
     public void Select(InputAction.CallbackContext context)
     {
-        Selected.Invoke();
+        Selected.Invoke(gameObject);
     }
     
 }

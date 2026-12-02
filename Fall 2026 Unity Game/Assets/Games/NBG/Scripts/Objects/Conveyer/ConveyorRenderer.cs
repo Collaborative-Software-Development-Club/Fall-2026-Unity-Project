@@ -10,12 +10,14 @@ public class ConveyorRenderer : PlaceableObj
 {
     private List<ConveyorItemRenderer> _items = new();
     private Conveyor _connectedConveyor;
+    private SpriteRenderer _renderer;
     
     private BoxCollider2D _collider;
 
     private void Start()
     {
        _collider = GetComponent<BoxCollider2D>(); 
+       _renderer = GetComponent<SpriteRenderer>();
     }
 
     public void SetConveyor(Conveyor connectedConveyor)
@@ -51,7 +53,30 @@ public class ConveyorRenderer : PlaceableObj
 
     private void OnTriggerStay2D(Collider2D other)
     {
-        if (!other.TryGetComponent(out ConveyorItemRenderer itemRenderer) || itemRenderer.HasParent) return;
+        if (!other.TryGetComponent(out ConveyorItemRenderer itemRenderer) || itemRenderer.HasParent || _items.Contains(itemRenderer)) return;
+        
+        // Fixes items position
+        var dir = GetDirection();
+        
+        var posX = transform.position.x;
+        var posY = transform.position.y;
+        
+        if (dir.x != 0)
+        {
+            posY = transform.position.y;
+            posX = dir.x > 0 
+                ? transform.position.x - (_renderer.size.x * 0.5f) 
+                : transform.position.x + (_renderer.size.x * 0.5f);
+        }
+        else if (dir.y != 0)
+        {
+            posX = transform.position.x;
+            posY = dir.y > 0 
+                ? transform.position.y - (_renderer.size.y * 0.5f) 
+                : transform.position.y + (_renderer.size.y * 0.5f);
+        }
+        
+        itemRenderer.GetComponent<Rigidbody2D>().MovePosition(new Vector2(posX, posY));
         
         _items.Add(itemRenderer);
         itemRenderer.SetParentRenderer(this);

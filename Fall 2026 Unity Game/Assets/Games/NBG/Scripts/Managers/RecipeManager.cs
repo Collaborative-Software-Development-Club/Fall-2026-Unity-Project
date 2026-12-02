@@ -54,16 +54,8 @@ public class RecipeManager : MonoBehaviour
         }
     }
 
-    private void Awake()
+    private void Start()
     {
-        if (_instance != null && _instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-        _instance = this;
-        DontDestroyOnLoad(gameObject);
-
         GameManager.Instance.conveyorManager.MachineAdd += (Machine machine) =>
         {
             machine.OnCraft += (Recipe recipe, MachineData machine) =>
@@ -100,13 +92,20 @@ public class RecipeManager : MonoBehaviour
     {
         string output = "";
 
-        output += foundRecipesOrder[pageNum].ToString();
-
-        pageNum++;
-
-        if (pageNum >= foundRecipes.Count)
+        if (foundRecipesOrder.Count <= 0)
         {
-            ResetPage();
+            output = "No recipes found";
+        }
+        else
+        {
+            output += foundRecipesOrder[pageNum].ToString();
+
+            pageNum++;
+
+            if (pageNum >= foundRecipes.Count)
+            {
+                ResetPage();
+            }
         }
 
         return output;

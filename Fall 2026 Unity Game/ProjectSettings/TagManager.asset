@@ -6,6 +6,7 @@ TagManager:
   tags:
   - StickyTile
   - NormalTile
+  - Fade
   layers:
   - Default
   - TransparentFX

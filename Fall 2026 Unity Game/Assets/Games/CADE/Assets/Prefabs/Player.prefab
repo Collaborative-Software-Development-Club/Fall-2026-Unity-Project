@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2706126261876000000}
   - component: {fileID: 6339892173032849191}
   - component: {fileID: 181884836578327454}
+  - component: {fileID: 7585191434592155359}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: Untagged
@@ -27,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 459856501650526901}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.65905, y: 0, z: -10}
+  m_LocalPosition: {x: 1.1728029, y: 0, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -107,6 +108,18 @@ MonoBehaviour:
     Time: 0.35
     Smoothing: 6
     IgnoreY: 0
+--- !u!114 &7585191434592155359
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 459856501650526901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71b1464f82481ae488495886c36ee5ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CADE_ParallaxCamera
 --- !u!1 &3508160847545941977
 GameObject:
   m_ObjectHideFlags: 0
@@ -121,6 +134,7 @@ GameObject:
   - component: {fileID: 1200686633295378580}
   - component: {fileID: 439739213925920962}
   - component: {fileID: 7654066175826891945}
+  - component: {fileID: 2502291456628676663}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -139,7 +153,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -11.94, y: -1.94, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 2706126261876000000}
   m_Father: {fileID: 0}
@@ -193,8 +207,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: c2eb98b696d55c4458af1593b7b039ff, type: 3}
-  m_Color: {r: 1, g: 0, b: 0.69803923, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 8ad95a098a420234f86bc0daeafaba08, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -394,7 +408,7 @@ MonoBehaviour:
   dashForce: 56
   dashCooldown: 0.5
   boxSize: {x: 0.6, y: 0.2}
-  castDistance: 0.7
+  castDistance: 1.22
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -412,6 +426,20 @@ MonoBehaviour:
   moonGravityScale: 0.6
   maxFallSpeed: 32
   fallSpeedMultipler: 3
+  sprite: {fileID: 6956185071354521800}
+  animator: {fileID: 2502291456628676663}
+  OnMoonGravityRuleDiscovery:
+    m_PersistentCalls:
+      m_Calls: []
+  OnPlayerSmallRuleDiscovery:
+    m_PersistentCalls:
+      m_Calls: []
+  LimitedWallJumpRuleDiscovery:
+    m_PersistentCalls:
+      m_Calls: []
+  LeftRightInvertedDiscovery:
+    m_PersistentCalls:
+      m_Calls: []
   maxDashTime: 2
 --- !u!70 &7654066175826891945
 CapsuleCollider2D:
@@ -448,5 +476,27 @@ CapsuleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0.010481238, y: -0.0033397377}
-  m_Size: {x: 0.7700498, y: 0.9933205}
+  m_Size: {x: 0.7700498, y: 2}
   m_Direction: 0
+--- !u!95 &2502291456628676663
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3508160847545941977}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 64c0b16d75e9994449fa66abfb95c800, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

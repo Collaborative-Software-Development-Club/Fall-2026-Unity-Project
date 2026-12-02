@@ -211,8 +211,6 @@ public class Machine : Item, IConveyorable
             InventorySlot slot = Output.GetItemAt(i);
             if (slot?.GetItem() == null || slot.GetQuantity() <= 0) continue;
 
-            
-            Debug.Log(slot.GetItem());
             Item item = slot.GetItem();
             int quantity = slot.GetQuantity();
             Output.RemoveFromSlot(i, quantity);
@@ -261,6 +259,8 @@ public class Machine : Item, IConveyorable
 
         return false;
     }
+
+    public bool IsEmpty() => Input.IsEmpty() && Output.IsEmpty();
 
     #endregion
 }

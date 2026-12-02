@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -56,7 +57,14 @@ public class CADE_ItemManager : MonoBehaviour
     }
     public void Start()
     {
+    }
+
+    private void OnEnable() {
         OnLose.OnEventRaised += ResetAllFlags;
+    }
+
+    private void OnDisable() {
+        OnLose.OnEventRaised -= ResetAllFlags;
     }
 
     public void OnGetDoubleJump()
