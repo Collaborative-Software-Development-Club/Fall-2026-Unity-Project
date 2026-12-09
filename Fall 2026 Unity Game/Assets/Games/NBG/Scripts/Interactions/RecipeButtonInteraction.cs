@@ -1,7 +1,17 @@
 using UnityEngine;
 
+[RequireComponent(typeof(SpriteRenderer))]
 public class RecipeButtonInteraction : MonoBehaviour, ILeftClickable, IHoverable
 {
+    [SerializeField] private Sprite clickedSprite;
+    private Sprite originalSprite;
+    private SpriteRenderer spriteRenderer;
+
+    private void Awake()
+    {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        originalSprite = spriteRenderer.sprite;
+    }
     public void OnLeftClick()
     {
         TextController.Instance.removePriorityFromQueue(0);
@@ -11,6 +21,11 @@ public class RecipeButtonInteraction : MonoBehaviour, ILeftClickable, IHoverable
         if (recipes.Equals(""))
             recipes = "No Discovered Recipes.";
         TextController.Instance.QueueNewText(recipes, 0);
+
+        if (clickedSprite != null)
+        {
+            spriteRenderer.sprite = clickedSprite;
+        }
     }
 
     public void OnHoverEnter()
@@ -23,6 +38,11 @@ public class RecipeButtonInteraction : MonoBehaviour, ILeftClickable, IHoverable
     {
         TextController.Instance.removeFromQueue(HoverMessage);
         GameManager.Instance.RecipeManager.ResetPage();
+
+        if (spriteRenderer.sprite != originalSprite)
+        {
+            spriteRenderer.sprite = originalSprite;
+        }
     }
     public string HoverMessage => "Click for Discovered Recipes.";
 
