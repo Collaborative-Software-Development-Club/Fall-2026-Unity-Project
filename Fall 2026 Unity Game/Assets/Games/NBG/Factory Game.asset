@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameEntry
   displayName: NBG_Game
   sceneName: Game
-  thumbnail: {fileID: 0}
+  thumbnail: {fileID: 2496678681790935723, guid: 0396e70225ef0a145bde01b0c941d5a5, type: 3}
   color: {r: 1, g: 0.49622637, b: 0.831422, a: 1}
