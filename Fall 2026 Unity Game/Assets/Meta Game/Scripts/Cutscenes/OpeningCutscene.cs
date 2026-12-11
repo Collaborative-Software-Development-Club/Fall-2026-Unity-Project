@@ -29,7 +29,7 @@ public class OpeningCutscene : MonoBehaviour
         }
         games.SetActive(false);
         player.GetComponent<PlayerInput>().enabled = false;
-        player.GetComponent<SmoothColor>().ChangeColor(new Color(1, 1, 1, 0), 0f);
+        select.action.Enable();
         select.action.performed += HideHintText;
         StartCoroutine(CutsceneSequence());
     }
@@ -38,25 +38,24 @@ public class OpeningCutscene : MonoBehaviour
     {
         yield return cutsceneTextManager.NextLineSequence();
         TextManager.LerpAlpha(hint, 10, 2f);
-        Debug.Log($"Length: {cutsceneTextManager.Length}");
         while (cutsceneTextManager.Index+1 < cutsceneTextManager.Length)
         {
             Debug.Log($"Index: {cutsceneTextManager.Index}");
-            yield return new WaitUntil(() => Input.GetKeyDown(KeyCode.Space));
+            yield return new WaitUntil(() => select.action.IsPressed());
             yield return cutsceneTextManager.NextLineSequence();
         }
         cutsceneTextManager.Grow();
         cutsceneTextManager.Fade();
         games.SetActive(true);
         yield return new WaitForSeconds(16.5f);
-        player.GetComponent<SmoothColor>().Restore(2f);
+        player.GetComponent<SmoothColor>().SetBaseColor(Color.white, 2f);
         yield return new WaitForSeconds(2f);
         player.GetComponent<PlayerInput>().enabled = true;
         tutorialText.SetActive(true);
     }
 
     private void HideHintText(CallbackContext ctx)
-    {
-        hint.text = "";
+    {   
+        StartCoroutine(TextManager.LerpAlpha(hint, 0f, 2f));
     }
 }

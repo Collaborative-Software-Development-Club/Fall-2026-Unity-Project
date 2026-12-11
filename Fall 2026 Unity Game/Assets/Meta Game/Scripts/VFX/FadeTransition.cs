@@ -7,6 +7,7 @@ public class FadeTransition : MonoBehaviour
 {
     [SerializeField][Tooltip("Time until screen beings transitioning")] float fadeDelay;
     [SerializeField][Tooltip("Transition time")] float fadeInTime;
+    [SerializeField] GameObject player;
     private SFXPlayer sfx;
 
     private void Awake()
@@ -22,6 +23,7 @@ public class FadeTransition : MonoBehaviour
         {
             gameObject.GetComponent<SpriteRenderer>().color = Color.black;
             StartCoroutine(FadeSequence());
+            player.GetComponent<SmoothColor>().SetBaseColor(Color.white,2f);
         }   
     }
 
