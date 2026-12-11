@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameEntry
   displayName: BindingTime
   sceneName: main
-  thumbnail: {fileID: 0}
+  thumbnail: {fileID: -4812358950935660225, guid: 26b3fde13a29e0d41a9471bda7ed823d, type: 3}
   color: {r: 0, g: 1, b: 0.5037222, a: 1}

@@ -24,7 +24,6 @@ public class OpeningCutscene : MonoBehaviour
     {
         if (GameDatabase.EnteredGame)
         {
-            gameObject.SetActive(false);
             return;
         }
         games.SetActive(false);
